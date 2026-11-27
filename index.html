@@ -3685,7 +3685,7 @@ body.lpmode .end .endcta{width:100%}
    <h1>Suas clientes já estão no seu <span class="hl"><img class="wah" src="assets/wa.png" alt="">WhatsApp.</span></h1>
    <p class="sub" id="heroLead"></p>
    <div class="hcta"><button class="btn g" type="button" data-act>Quero que postem pra mim</button><span><b>R$ 597</b>, ou o Kit por R$ 297</span></div>
-   <ul class="hnum"><li><b>7</b><span>dias de campanha</span></li><li><b data-nmsg>67</b><span>mensagens prontas</span></li><li><b data-nvid>7</b><span>roteiros de vídeo</span></li></ul>
+   <ul class="hnum"><li><b>7</b><span>dias de campanha</span></li><li><b data-nmsg>59</b><span>mensagens prontas</span></li><li><b data-nvid>7</b><span>roteiros de vídeo</span></li></ul>
   </div>
   <div class="stage2 sfan" aria-hidden="true"><div class="sunglow"></div><div class="hfan" id="hFan"></div><p class="hfcap">Prévia com a sua marca</p></div>
  </div>
@@ -3772,7 +3772,7 @@ body.lpmode .end .endcta{width:100%}
     <p class="up" id="vagasTx"></p><p class="conta" data-c="597"></p></div>
    <div class="plan p2" data-pl="Kit da Base"><span class="you">Indicado pra você</span><span class="tagm">Você mesma posta</span><span class="who">Pronto pra você postar</span><h3>Kit Black Verão</h3><span class="dur">Os 7 dias completos, com a sua marca</span>
     <span class="bfx bfold"><s>de R$ 424</s> · 30% off no mês Black</span><div class="pr"><small>R$</small>297</div><p class="cash">Pix à vista ou até 12x no cartão (juros da operadora)</p><button class="btn o buy" data-plan="Kit da Base" type="button">Comprar o Kit</button><p class="guar1 k">Você fala com a Tatiana no WhatsApp. 7 dias pra pedir o dinheiro de volta.</p>
-    <ul><li><span data-nmsg>45</span> mensagens prontas pra copiar, com o horário de cada uma</li><li><span data-nart>42</span> artes com a sua logo, pra baixar em alta</li><li><span data-nvid>7</span> roteiros de vídeo com a melhor hora de postar</li><li>Passo a passo pra criar o grupo e convidar as clientes</li></ul>
+    <ul><li><span data-nmsg>59</span> mensagens prontas pra copiar, com o horário de cada uma</li><li><span data-nart>40</span> artes com a sua logo, pra baixar em alta</li><li><span data-nvid>7</span> roteiros de vídeo com a melhor hora de postar</li><li>Passo a passo pra criar o grupo e convidar as clientes</li></ul>
     <p class="up">Sem reunião. Você usa no seu ritmo.</p><p class="conta" data-c="297"></p></div>
   </div>
   <details class="whotab rv" open><summary>Comparar quem faz o quê</summary><table><thead><tr><th>Quem faz</th><th>Kit</th><th>A gente posta</th></tr></thead><tbody>
@@ -4589,7 +4589,7 @@ function appView(anim){
   $('aLogo').onchange=e=>readLogo(e.target.files[0],re);
  }
  v.querySelectorAll('.ath').forEach(a=>a.addEventListener('click',()=>a.dataset.lk==='1'?lockMsg('dl'):showArt(a.dataset.art,+a.dataset.n,a.dataset.fmt)));
- v.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('[data-id]'),si=+c.dataset.id.split('-')[0];const it=IT[si].find(x=>x.id===c.dataset.id);if(it?lkI(it):lk(si))return lockMsg('cp');if(/\[X\]/.test(it.tx)){const inp=c.querySelector('[data-real]');if(inp){inp.focus();inp.scrollIntoView({block:'center',behavior:'smooth'})}return toast('Coloque o número real antes de copiar.')}try{navigator.clipboard.writeText(it.tx)}catch(e){}toast(/\[link /.test(it.tx)?'Copiado. Falta colar o link: preencha em Ajustes.':'Copiado. É só colar no WhatsApp.')}));
+ v.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('[data-id]'),si=+c.dataset.id.split('-')[0];const it=IT[si].find(x=>x.id===c.dataset.id);if(it?lkI(it):lk(si))return lockMsg('cp');if(/\[X\]/.test(it.tx)){const inp=c.querySelector('[data-real]');if(inp){inp.focus();inp.scrollIntoView({block:'center',behavior:'smooth'})}return toast('Coloque o número real antes de copiar.')}if(/\[seu nome\]/.test(it.tx)){atab='ajustes';appShell();setTimeout(()=>{const i=document.querySelector('#aView [data-dn]');if(i){i.scrollIntoView({block:'center'});i.focus()}},250);return toast('Coloque o seu nome antes de copiar. Ele entra em todas as mensagens.')}try{navigator.clipboard.writeText(it.tx)}catch(e){}toast(/\[link /.test(it.tx)?'Copiado. Falta colar o link: preencha em Ajustes.':'Copiado. É só colar no WhatsApp.')}));
  v.querySelectorAll('[data-dn]').forEach(i=>i.addEventListener('change',()=>{D.dona=i.value.trim().slice(0,30);save();toast(D.dona?'Pronto. O seu nome já está nas mensagens.':'Nome apagado.');appView()}));
  v.querySelectorAll('[data-lg]').forEach(i=>i.addEventListener('change',()=>{D.lg=i.value.trim();save();toast(D.lg?'Link salvo. Ele entra nas mensagens.':'Link apagado.')}));
  v.querySelectorAll('[data-fot]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.fot=D.fot||{};D.fot[inp.dataset.fot]=c.toDataURL('image/jpeg',.86);save();appView();toast('Foto trocada nesta arte.')};im.src=r.result};r.readAsDataURL(f)}));
