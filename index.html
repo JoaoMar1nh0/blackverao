@@ -3582,7 +3582,7 @@ html body #appUI header .st.stb#aSt,html body .ah #aSt.stb{background:#fff!impor
 .art.a4.dkb .q-bg{background:linear-gradient(180deg,color-mix(in srgb,var(--c0) 45%,#060807),#050504)!important}
 .art.a4 .q-ad2>div.q-vz span{display:none!important}
 .art.a4.claro .q-p,.art.a4.claro.k-fim .q-p,.art.a4.claro.k-fim p{color:#4a3f3a!important;-webkit-text-fill-color:#4a3f3a!important;opacity:1!important}
-.art.a4:is(.k-hoje,.k-falta) .q-ct{justify-content:center!important}
+.art.a4:is(.k-hoje,.k-falta1) .q-ct{justify-content:center!important}
 #appUI .ahead .pg b{font:700 13px Inter,sans-serif!important;color:#6b655b!important;background:#efeadf;border-radius:99px;padding:6px 10px;white-space:nowrap}
 
 .lpsig{color:#bdbdbd!important;display:flex!important;align-items:center;gap:8px}
@@ -3607,8 +3607,82 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
 .art.a4.k-of .q-pr{font-size:17cqw!important}
 .art.a4 .q-k{font-size:3.9cqw!important;letter-spacing:.14em!important}
 .art.a4 .q-vg{font-size:3.7cqw!important;padding:2cqw 4.2cqw!important}
-.art.a4:is(.k-hoje,.k-falta) .q-ct>.q-lg+*{margin-top:auto!important}
-.art.a4:is(.k-hoje,.k-falta) .q-ft{margin-top:7cqw!important}
+.art.a4:is(.k-hoje,.k-falta1) .q-ct>.q-lg+*{margin-top:auto!important}
+.art.a4:is(.k-hoje,.k-falta1) .q-ft{margin-top:7cqw!important}
+
+/* v104 júri artes */
+.art.a4.dkb .q-lg.q-lgi{height:9cqw!important;max-width:34cqw!important;background:none!important;padding:0!important}
+.art.a4.dkb .q-lg.q-lgi img{max-width:34cqw!important;filter:brightness(0) invert(.92)}
+.art.a4.claro .q-ttl .q-b1{background:none!important;-webkit-text-fill-color:var(--c0)!important;color:var(--c0)!important}
+.art.a4.claro.k-of .q-sv{font-size:5.4cqw!important}
+.art.a4.claro.k-of .q-ft{margin-bottom:5cqw!important}
+.art.a4.k-plac .q-ct{padding-bottom:12cqw!important}
+.art.a4.dkb .q-vg,.art.a4.dkb .q-rib{background:#f2ead9!important;color:#12241c!important;-webkit-text-fill-color:#12241c!important}
+/* v104 hero novo, vídeo-presente, demo de uso, cards pretos */
+body.lpmode{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.lpbr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 18px}
+.lpwm{height:15px;width:auto;opacity:.95}
+.lpsup{display:flex;align-items:center;gap:8px;font:700 13px/1.1 Inter,sans-serif;color:#fff}
+.lpsup img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #25d366}
+.lpsup small{display:block;font:500 11px Inter,sans-serif;color:rgba(255,255,255,.6);margin-top:2px}
+.lpsup{flex-wrap:wrap}.lpsup>small{display:none}
+.lp .lpk{margin-bottom:6px}
+.lp .lps{font-size:15.5px!important;line-height:1.45!important;max-width:34ch}
+.gv{width:100%;max-width:380px;justify-self:center;margin:14px auto 6px;display:grid;gap:8px}
+.gvw{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:62vh;margin:0 auto;width:min(100%,calc(62vh*9/16));box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 70px -30px rgba(37,211,102,.45)}
+.gvw video{width:100%;height:100%;object-fit:cover;display:block}
+.gvplay{position:absolute;inset:0;border:0;display:grid;place-content:center;justify-items:center;gap:8px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.6));color:#fff;cursor:pointer}
+.gvpi{width:74px;height:74px;border-radius:50%;background:linear-gradient(120deg,#25d366,#c8f24a 55%,#ffcf3a);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(200,242,74,.18);animation:gvp 1.6s ease-in-out infinite}
+.gvpi::after{content:"";border-left:22px solid #04140a;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+@keyframes gvp{50%{box-shadow:0 0 0 18px rgba(200,242,74,.06)}}
+.gvplay b{font:800 19px/1.15 "Bricolage Grotesque",Inter,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.gvplay small{font:600 12.5px Inter,sans-serif;color:rgba(255,255,255,.8)}
+.gvgift{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(4,10,7,.78);backdrop-filter:blur(4px);animation:gvin .4s ease}
+.gvgift[hidden]{display:none}
+.gvgift b{font:800 24px "Bricolage Grotesque",Inter,sans-serif;color:#fff}
+.gvgift .btn{background:linear-gradient(120deg,#25d366,#c8f24a 55%,#ffcf3a)!important;color:#04140a!important;font-weight:800;border:0}
+@keyframes gvin{from{opacity:0;transform:scale(1.05)}}
+.gvbar{position:relative;height:30px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.gvbar[hidden]{display:none}
+.gvbar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#25d366,#c8f24a 60%,#ffcf3a);transition:width .25s linear}
+.gvbar span{position:relative;display:grid;place-items:center;height:100%;font:700 12.5px Inter,sans-serif;color:#fff;mix-blend-mode:difference}
+.gvbar.ok span{mix-blend-mode:normal;color:#04140a}
+.lp .lpcta .lppr{font-size:13px;color:rgba(255,255,255,.75)}
+.mkh{font:800 18px/1.2 "Bricolage Grotesque",Inter,sans-serif;color:#fff;text-align:center;margin:18px 0 0}
+/* demo */
+.mkcv{margin:-42px -12px -12px;background:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.mkcv header{background:#fff;padding:40px 12px 8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:baseline}
+.mkcv header b{font:800 17px Inter,sans-serif}.mkcv header span{font:700 9.5px Inter;color:#1f8f5f;background:#e7f8ee;border-radius:99px;padding:3px 7px}
+.mkrow{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid #f2f2f2;position:relative;opacity:0;transform:translateX(30px);transition:all .3s cubic-bezier(.2,.9,.3,1)}
+.mkrow.in{opacity:1;transform:none}
+.mkav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 12px Inter;color:#fff;font-style:normal;flex:none}
+.mkrow b{font:700 11.5px Inter;display:block}.mkst{font:500 9.5px Inter;color:#777;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.mkck{font:800 10px Inter;font-style:normal;color:#bbb;transition:color .3s}.mkrow.rd .mkck{color:#34b7f1}
+.mksim{position:absolute;right:30px;top:50%;transform:translateY(-50%) scale(0);text-decoration:none;background:#25d366;color:#04140a;font:800 9px Inter;border-radius:99px;padding:3px 6px;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.mkrow.ok .mksim{transform:translateY(-50%) scale(1)}
+.mksys{align-self:center;background:rgba(255,255,255,.85);color:#555;font:600 9.5px Inter;border-radius:8px;padding:3px 8px;margin:0}
+.mkw header small i{font-style:normal;font-weight:800;color:#c8f24a}
+.mknt{margin:-42px -12px -12px;min-height:0;position:relative;overflow:hidden;background:linear-gradient(160deg,#1d3a2e,#0b1410 70%);padding:54px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.mklock{text-align:center;color:#fff}.mklock b{font:300 46px/1 Inter,sans-serif;display:block;letter-spacing:-1px}.mklock small{font:700 10.5px Inter;color:#c8f24a}
+.mkns{display:flex;flex-direction:column;gap:6px}
+.mkn{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:14px;padding:8px 9px;opacity:0;transform:translateY(-24px) scale(.92);transition:all .35s cubic-bezier(.2,1.3,.4,1)}
+.mkn.in{opacity:1;transform:none}.mkn .mkav{width:28px;height:28px}
+.mkn b{font:700 10.5px Inter;display:block}.mkn span{font:600 11.5px Inter;color:#111}.mkn small{font:500 8.5px Inter;color:#777}
+.mkbdg{position:absolute;top:44px;right:16px;min-width:26px;height:26px;border-radius:99px;background:#25d366;color:#04140a;font:800 12px Inter;display:grid;place-items:center;padding:0 6px}
+.mkbdg.pp{animation:mkpp .3s}@keyframes mkpp{50%{transform:scale(1.35)}}
+.mkpv header .mkav{width:28px;height:28px}
+.mkme{align-self:flex-end;background:#d9fdd3;border-radius:10px;padding:6px 9px;font:500 12px Inter,sans-serif}
+.mkpix,.mkag{align-self:center;width:84%;border-radius:12px;padding:9px 10px;font:600 12px Inter,sans-serif;display:grid;gap:2px;text-align:center}
+.mkpix{background:#04140a;color:#c8f24a;box-shadow:0 8px 24px rgba(37,211,102,.35)}.mkpix b{color:#fff;font-size:11px}
+.mkag{background:#fff;color:#16130f;border:1px solid #e3ddd0}.mkag b{font-size:11px;color:#1f8f5f}
+/* Como: cards pretos com degradê */
+body.lpmode .how li{background:#0b0d0c!important;border:1px solid transparent!important;background-image:linear-gradient(#0b0d0c,#0b0d0c),linear-gradient(120deg,#25d366,#c8f24a 55%,#ffcf3a)!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;color:#fff!important}
+body.lpmode .how li h4{color:#fff!important}
+body.lpmode .how li p{color:rgba(255,255,255,.75)!important}
+body.lpmode .how li>b{background:linear-gradient(120deg,#25d366,#c8f24a 55%,#ffcf3a)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.mkh{margin-bottom:22px!important}.rolaf{display:block;font:600 12px Inter,sans-serif;color:#6b6457;margin-top:4px}
+.rolwin{background:#f6f3ec;color:#16130f;border-radius:20px;padding:16px 18px;font:600 15px/1.45 Inter,sans-serif;text-align:center;margin:0 0 12px}
+.rolw2{display:block;margin-top:8px;font-size:13.5px;color:#4a4338}.rolw2 b{color:#0f7a3e}
 
 </style>
 </head>
@@ -3679,21 +3753,20 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
 
 <div class="vslov" id="vslOv" hidden><div class="vslin"><video id="vslV" playsinline muted autoplay preload="auto"></video><button class="vsnd" id="vslSnd" type="button">🔊 Toque pra ouvir</button><div class="vbar"><i id="vslBar"></i></div><button class="btn g vgo" id="vslGo" type="button" hidden>Começar a montar a minha Black</button></div></div>
 <div class="rgu" id="rgu" role="navigation" aria-label="Etapas"><a href="#lp" data-r="lp"><b>1</b>Você responde</a><a href="#como" data-r="como"><b>2</b>Você aprova</a><a href="#campanha" data-r="campanha"><b>3</b>A gente posta</a><a href="#planos" data-r="planos"><b>4</b>Você atende</a><i id="rguBar"></i></div>
-<div class="rol" id="rol" hidden aria-modal="true" role="dialog" aria-label="Roleta do mês Black">
+<div class="rol" id="rol" hidden aria-modal="true" role="dialog" aria-label="Roleta do presente">
  <canvas id="rolCf"></canvas>
  <button class="rolx" id="rolX" type="button" aria-label="Fechar">×</button>
  <div class="rolin">
   <div class="rollg"><b>BLACK</b><i>VERÃO</i></div>
-  <p class="rolk" id="rolK">Roleta do mês Black</p>
-  <h3 class="rolh" id="rolH">No mês Black, toda clínica tem 30% off, já aplicado no preço. Gire pra brincar.</h3>
+  <p class="rolk" id="rolK">Você assistiu até o fim 🎁</p>
+  <h3 class="rolh" id="rolH">Gire e veja o que você ganhou.</h3>
   <div class="rolw"><span class="rolptr" id="rolP"></span><div class="rolglow"></div><svg id="rolS" viewBox="-110 -110 220 220"></svg><button class="rolgo" id="rolGo" type="button">GIRAR</button></div>
   <div class="rolres" id="rolRes" hidden>
-   <p class="rolpz"><span>A gente posta pra você</span><s>R$ 853</s><b>R$ <i id="rolN">853</i></b></p>
-   <p class="rolkit">Kit (você posta): <s>R$ 424</s> <b>R$ 297</b></p>
-   <button class="btn g" id="rolCta" type="button" style="background:#25d366;color:#04140a;border:0">Montar a minha Black, grátis</button>
-   <p class="rolfine">Desconto já aplicado nesta página. Vale até segunda, 30/11, 23h59.</p>
+   <p class="rolwin">O primeiro dia da sua Black sai pronto, com a sua marca: convite, artes, mensagens e roteiro de vídeo. Você copia e já usa hoje, sem pagar nada.<span class="rolw2" data-promo>E se quiser a nossa equipe postando, sai por <b>R$ 597</b> até 30/11.</span></p>
+   <button class="btn g" id="rolCta" type="button" style="background:#25d366;color:#04140a;border:0">Resgatar o meu Dia 1</button>
+   <p class="rolfine">Leva 2 minutos: 5 perguntas sobre a sua clínica.</p>
   </div>
-  <p class="rolnote">No mês Black, toda clínica ganha o desconto máximo: a roleta sempre sai em 30%.</p>
+  <p class="rolnote">Todo mundo que assiste até o fim ganha o melhor prêmio da roleta.</p>
  </div>
 </div>
 <div class="sbuy" id="sBuy" hidden><img class="was" src="assets/wa.png" alt=""><span><b>A gente posta: R$ 597</b><small>Mês Black · 30% off até 30/11</small></span><button class="btn g" type="button" data-act>Ver os planos</button></div>
@@ -3714,22 +3787,24 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
 <nav><div class="col"><span class="logo2"><span class="wm"><b>BLACK</b><i>VERÃO</i><small>da base</small></span></span><div class="r"><a class="btn g wa-link" href="#"><img src="assets/wa.png" alt="">Tirar dúvida</a></div></div></nav>
 
 <section class="lp" id="lp"><div class="col lpc">
- <p class="lpk"><img src="assets/wa.png" alt="">Pra donas de clínica de estética · campanha de 7 dias no WhatsApp</p>
+ <div class="lpbr"><img class="lpwm" src="assets/thera-wm.png" alt="THERA"><span class="lpsup"><img src="assets/tatiana.jpg" alt="Tatiana, do suporte">Tatiana<small>te atende no WhatsApp</small></span></div>
+ <p class="lpk"><img src="assets/wa.png" alt="">Pra donas de clínica de estética</p>
  <h1>A gente monta a Black de verão da sua clínica. Com a sua cara.</h1>
- <p class="lps">Uma semana de ofertas no grupo VIP do seu WhatsApp, pra vender primeiro pra quem já é sua cliente. Responda 5 perguntas e veja o Dia 1 com a sua marca.</p>
- <div class="lpcta top"><button class="btn g" type="button" data-quiz>Montar a minha Black, grátis</button><span class="lppr">Você vê o Dia 1 completo antes de pagar. Se quiser, a nossa equipe posta.</span><span class="lpsig"><img src="assets/tatiana.jpg" alt="">Feito pela THERA, agência de São Paulo. Você fala com a Tatiana no WhatsApp.</span></div>
- <div class="mk" id="mk" aria-hidden="true">
-  <ol class="mks"><li class="on"><b>1</b>Você responde</li><li><b>2</b>As artes saem</li><li><b>3</b>Você aprova</li><li><b>4</b>A gente posta</li></ol>
-  <div class="mkp"><span class="mkex">Exemplo ilustrativo · clínica fictícia</span><div class="mkscr"><i class="mkisl"></i><div class="mkv" id="mkv"></div></div></div>
-  <p class="mkc" id="mkc">Você responde 5 perguntas sobre a sua clínica.</p>
+ <p class="lps">Sua agenda tem clientes que não voltam desde o último pacote. Em 7 dias de ofertas no seu WhatsApp, elas voltam a comprar e você já aquece o ano que vem.</p>
+ <div class="gv" id="gv">
+  <div class="gvw"><video id="lpVid" src="assets/vsl.mp4" poster="assets/vsl.jpg" playsinline preload="metadata"></video>
+   <button class="gvplay" id="lpPlay" type="button" aria-label="Assistir o vídeo e liberar o presente"><span class="gvpi"></span><b>Assista e libere um presente</b><small>45 segundos</small></button>
+   <div class="gvgift" id="gvGift" hidden><b>🎁 Presente liberado</b><button class="btn g" type="button" id="gvOpen">Abrir o meu presente</button></div>
+  </div>
+  <div class="gvbar" id="gvBar" hidden><i id="gvFill"></i><span id="gvTx">Assista até o fim pra liberar o seu presente</span></div>
  </div>
- <div class="lpcta"><button class="btn g" type="button" data-quiz>Montar a minha Black, grátis</button></div>
- <div class="bfx"><span class="bft">Mês Black · 30% off até segunda, 30/11. De R$ 853 por R$ 597.</span><button class="rolchip" id="rolChip" type="button">Girar a roleta</button><span class="bfc" data-bf></span></div>
- <p class="lpalt">Já sabe que quer a nossa equipe postando? <a class="wa-go" id="lpWa0" href="#" target="_blank" rel="noopener">Falar com a Tatiana</a></p>
- <ul class="lpf"><li><b>R$ 60 mil</b><span>Lara Laser, em 7 dias de Black</span></li><li><b>R$ 30 mil</b><span>Luara Degan, nos 3 primeiros dias de uma campanha de 30</span></li></ul>
- <p class="lpdis">Resultados informados pelas clínicas. O resultado de uma não garante o de outra.</p>
- <div class="lpv"><div class="lpvw"><video id="lpVid" src="assets/vsl.mp4" poster="assets/vsl.jpg" playsinline preload="none"></video><button class="lpplay" id="lpPlay" type="button" aria-label="Assistir o vídeo"><span></span></button></div><p>Veja em 45 segundos como a campanha roda.</p></div>
-
+ <div class="lpcta"><button class="btn g" type="button" data-quiz>Montar a minha Black, grátis</button><span class="lppr">Você vê o Dia 1 pronto antes de pagar qualquer coisa.</span></div>
+ <div class="mk" id="mk" aria-hidden="true">
+  <p class="mkh">O seu WhatsApp na semana da Black</p>
+  <ol class="mks"><li class="on"><b>1</b>Convites</li><li><b>2</b>Grupo</li><li><b>3</b>Eu quero</li><li><b>4</b>Venda</li></ol>
+  <div class="mkp"><span class="mkex">Exemplo ilustrativo · clínica fictícia</span><div class="mkscr"><i class="mkisl"></i><div class="mkv" id="mkv"></div></div></div>
+  <p class="mkc" id="mkc"></p>
+ </div>
 </div></section>
 <section id="app" class="appsec">
  <div class="col appg">
@@ -3759,9 +3834,26 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
   <div class="stage2 sfan" aria-hidden="true"><div class="sunglow"></div><div class="hfan" id="hFan"></div><p class="hfcap">Prévia com a sua marca</p></div>
  </div>
 </section>
+<section id="cases">
+ <div class="col pad">
+  <div class="head"><div><span class="lab">Quem já fez</span><h2>Duas clínicas. <i>Vendendo primeiro pra quem já é cliente.</i></h2></div><p class="sub">Laser e estética. Os números são das clínicas.</p></div>
+  <div class="cases">
+   <article class="case rv"><header><span class="lg"><img src="assets/lara-logo-claro.svg" alt="Lara Laser" loading="lazy"></span><div><b>Lara Laser</b><span>Depilação a laser</span><span class="cat">@laralaserdepilacao</span></div><span class="tag2">Primeiro teste</span></header>
+    <div class="chero"><figure class="cport"><img src="assets/lara-retrato.jpg" alt="Dona da Lara Laser" loading="lazy" decoding="async"></figure><div class="chtx"><div class="num">R$ 60 mil<small>em 7 dias de Black</small></div><p class="what">Grupo VIP com mais de 400 clientes. Os preços saíam no grupo 10 minutos antes do Instagram, e as 10 primeiras ganharam presente.</p></div></div>
+    <div class="row3"><div><img src="assets/lara-vemai.jpg" alt="Arte vem aí da Lara Laser" draggable="false" loading="lazy" decoding="async"></div><div><img src="assets/lara-pacotes.jpg" alt="Arte de pacotes da Lara Laser" draggable="false" loading="lazy" decoding="async"></div><div><img src="assets/lara-placar.jpg" alt="Arte de placar da Lara Laser" draggable="false" loading="lazy" decoding="async"></div></div>
+    <p class="disc">A Lara Laser é da família de um dos sócios. Foi onde a gente testou a campanha primeiro.</p>
+    <div class="depo" id="depo-lara"><video controls playsinline preload="none"></video></div></article>
+   <article class="case rv"><header><span class="lg"><img src="assets/luara-logo.png" alt="Luara Degan" style="filter:brightness(0) invert(1)" loading="lazy"></span><div><b>Luara Degan</b><span>Estética e spa</span><span class="cat">@luaradeganestetica</span></div><span class="tag2">Cliente THERA</span></header>
+    <div class="chero"><figure class="cport"><img src="assets/luara-retrato.jpg" alt="Luara Degan, dona da Luara Degan Estética" loading="lazy" decoding="async"></figure><div class="chtx"><div class="num">R$ 30 mil<small>nos 3 primeiros dias</small></div><p class="what">Campanha de 30 dias da Luara. Os R$ 30 mil vieram nos 3 primeiros. A Black Verão usa os mesmos horários e o mesmo tipo de oferta.</p></div></div><ul class="cfacts"><li><b>+20</b><span>ofertas em 30 dias</span></li><li><b>1 a 5</b><span>vagas em cada condição</span></li><li><b>12h e 19h30</b><span>horários fixos pra abrir cada oferta</span></li></ul>
+    <div class="row3 mix"><div><img src="assets/luara-story.jpg" alt="Arte de abertura da Luara Degan" draggable="false" loading="lazy" decoding="async"></div><div><video data-lazy="assets/luara-glow.mp4" muted loop playsinline preload="none" poster="assets/luara-glow.jpg" aria-label="Oferta animada da Luara Degan"></video></div><div><img src="assets/luara-presente.jpg" alt="Arte de presente da Luara Degan" draggable="false" loading="lazy" decoding="async"></div></div>
+    <div class="depo" id="depo-luara"><video controls playsinline preload="none"></video></div></article>
+  </div>
+ </div>
+</section>
+<p class="cdisc">Resultados informados pelas clínicas. O resultado de uma não garante o de outra.</p>
 <section id="como" style="background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
  <div class="col pad">
-  <div class="head"><div><span class="lab">Como funciona</span><span class="selo">A gente posta · R$ 597</span><h2>A gente monta tudo, <i>você aprova e a gente coloca no ar.</i></h2></div><p class="sub">Você não precisa aprender nada novo. Você manda os convites do seu número, com os lotes que a gente entrega prontos, responde quem chamar no privado e recebe.</p></div>
+  <div class="head"><div><span class="lab">Como funciona</span><h2>Você aprova. <i>A nossa equipe coloca no ar.</i></h2></div><p class="sub">Você não precisa aprender nada novo. Você manda os convites do seu número, com os lotes que a gente entrega prontos, responde quem chamar no privado e recebe.</p></div>
   <ol class="how">
    <li><b>Dia 0</b><h4>Você fala com a gente</h4><p>Manda a logo e a lista de clientes. A gente separa quem já fez, quem vem sempre e quem sumiu. Ninguém recebe mensagem falando do procedimento que fez. A lista fica só com a gente durante a campanha e é apagada quando ela acaba.</p></li>
    <li><b>3 dias úteis</b><h4>Você aprova tudo</h4><p>Cada mensagem e cada arte passam por você antes de ir pro grupo.</p></li>
@@ -3800,24 +3892,8 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
  </div>
 </section>
 
-<section>
- <div class="col pad">
-  <div class="head"><div><span class="lab">Quem já fez</span><h2>Duas clínicas. <i>Vendendo primeiro pra quem já é cliente.</i></h2></div><p class="sub">Laser e estética. Os números são das clínicas.</p></div>
-  <div class="cases">
-   <article class="case rv"><header><span class="lg"><img src="assets/lara-logo-claro.svg" alt="Lara Laser" loading="lazy"></span><div><b>Lara Laser</b><span>Depilação a laser</span><span class="cat">@laralaserdepilacao</span></div><span class="tag2">Primeiro teste</span></header>
-    <div class="chero"><figure class="cport"><img src="assets/lara-retrato.jpg" alt="Dona da Lara Laser" loading="lazy" decoding="async"></figure><div class="chtx"><div class="num">R$ 60 mil<small>em 7 dias de Black</small></div><p class="what">Grupo VIP com mais de 400 clientes. Os preços saíam no grupo 10 minutos antes do Instagram, e as 10 primeiras ganharam presente.</p></div></div>
-    <div class="row3"><div><img src="assets/lara-vemai.jpg" alt="Arte vem aí da Lara Laser" draggable="false" loading="lazy" decoding="async"></div><div><img src="assets/lara-pacotes.jpg" alt="Arte de pacotes da Lara Laser" draggable="false" loading="lazy" decoding="async"></div><div><img src="assets/lara-placar.jpg" alt="Arte de placar da Lara Laser" draggable="false" loading="lazy" decoding="async"></div></div>
-    <p class="disc">A Lara Laser é da família de um dos sócios. Foi onde a gente testou a campanha primeiro.</p>
-    <div class="depo" id="depo-lara"><video controls playsinline preload="none"></video></div></article>
-   <article class="case rv"><header><span class="lg"><img src="assets/luara-logo.png" alt="Luara Degan" style="filter:brightness(0) invert(1)" loading="lazy"></span><div><b>Luara Degan</b><span>Estética e spa</span><span class="cat">@luaradeganestetica</span></div><span class="tag2">Cliente THERA</span></header>
-    <div class="chero"><figure class="cport"><img src="assets/luara-retrato.jpg" alt="Luara Degan, dona da Luara Degan Estética" loading="lazy" decoding="async"></figure><div class="chtx"><div class="num">R$ 30 mil<small>nos 3 primeiros dias</small></div><p class="what">Campanha de 30 dias da Luara. Os R$ 30 mil vieram nos 3 primeiros. A Black Verão usa os mesmos horários e o mesmo tipo de oferta.</p></div></div><ul class="cfacts"><li><b>+20</b><span>ofertas em 30 dias</span></li><li><b>1 a 5</b><span>vagas em cada condição</span></li><li><b>12h e 19h30</b><span>horários fixos pra abrir cada oferta</span></li></ul>
-    <div class="row3 mix"><div><img src="assets/luara-story.jpg" alt="Arte de abertura da Luara Degan" draggable="false" loading="lazy" decoding="async"></div><div><video data-lazy="assets/luara-glow.mp4" muted loop playsinline preload="none" poster="assets/luara-glow.jpg" aria-label="Oferta animada da Luara Degan"></video></div><div><img src="assets/luara-presente.jpg" alt="Arte de presente da Luara Degan" draggable="false" loading="lazy" decoding="async"></div></div>
-    <div class="depo" id="depo-luara"><video controls playsinline preload="none"></video></div></article>
-  </div>
- </div>
-</section>
 
-<p class="cdisc">Resultados informados pelas clínicas. O resultado de uma não garante o de outra.</p>
+
 <section class="camp" id="campanha"><div class="col pad">
  <div class="head"><p class="eyb">O roteiro dos 7 dias</p><h2>Cada dia, um motivo novo pra cliente voltar.</h2><p class="sub">Uma oferta sozinha some no meio das mensagens. No grupo da Luara teve botox, limpeza de pele, depilação a laser, abdômen e outras condições, cada uma no seu horário. <b>Por isso a sua Black tem de 3 a 6 ofertas.</b></p></div>
  <ol class="cstrip">
@@ -3836,13 +3912,13 @@ body.lpmode footer,body.lpmode footer p,body.lpmode .fine{color:#a0a0a0!importan
   <div id="rec" hidden><b id="recPl"></b><p id="recTx"></p></div>
   <div class="plans2 rv">
    <div class="plan main p1" data-pl="Black Verão da Base"><span class="tagm">A gente posta. Você convida e atende.</span><span class="who">Baseado nas campanhas da Lara Laser e da Luara Degan</span><h3>A gente posta pra você</h3><span class="dur">3 dias úteis de preparo + 7 de grupo</span>
-    <span class="bfx bfold"><s>de R$ 853</s> · 30% off no mês Black</span><div class="pr"><small>R$</small>597</div><div class="bfx bfp"><span>Mês Black termina em</span><span class="bfc" data-bf></span></div><p class="cash">Pix à vista ou até 12x no cartão (juros da operadora)</p><button class="btn g buy" data-plan="Black Verão da Base" type="button"><img src="assets/wa.png" alt="">Quero que postem pra mim</button><p class="guar1"><b>Você aprova antes de tudo.</b> Se não aprovar a campanha antes de ela ir pro grupo, devolvemos 100%.</p>
+    <span class="bfx bfold">30% off até 30/11 · a partir de 1/12, R$ 853</span><div class="pr"><small>R$</small>597</div><div class="bfx bfp"><span>Mês Black termina em</span><span class="bfc" data-bf></span></div><p class="cash">Pix à vista ou até 12x no cartão (juros da operadora)</p><button class="btn g buy" data-plan="Black Verão da Base" type="button"><img src="assets/wa.png" alt="">Quero que postem pra mim</button><p class="guar1"><b>Você aprova antes de tudo.</b> Se não aprovar a campanha antes de ela ir pro grupo, devolvemos 100%.</p>
     <ul><li>Uma pessoa da nossa equipe posta no seu grupo nos 7 dias</li><li>As mensagens, as artes e os roteiros da campanha, com a sua marca</li><li>A gente organiza a sua lista e separa os convites pra você mandar</li><li>Você tira dúvida com a gente no WhatsApp durante a campanha</li></ul>
-    <p class="up" id="vagasTx"></p><p class="conta" data-c="597"></p></div>
+    <p class="up" id="vagasTx"></p></div>
    <div class="plan p2" data-pl="Kit da Base"><span class="you">Indicado pra você</span><span class="tagm">Você mesma posta</span><span class="who">Pronto pra você postar</span><h3>Kit Black Verão</h3><span class="dur">Os 7 dias completos, com a sua marca</span>
-    <span class="bfx bfold"><s>de R$ 424</s> · 30% off no mês Black</span><div class="pr"><small>R$</small>297</div><p class="cash">Pix à vista ou até 12x no cartão (juros da operadora)</p><button class="btn o buy" data-plan="Kit da Base" type="button">Comprar o Kit</button><p class="guar1 k">Você fala com a Tatiana no WhatsApp. 7 dias pra pedir o dinheiro de volta.</p>
+    <span class="bfx bfold">30% off até 30/11 · a partir de 1/12, R$ 424</span><div class="pr"><small>R$</small>297</div><p class="cash">Pix à vista ou até 12x no cartão (juros da operadora)</p><button class="btn o buy" data-plan="Kit da Base" type="button">Comprar o Kit</button><p class="guar1 k">Você fala com a Tatiana no WhatsApp. 7 dias pra pedir o dinheiro de volta.</p>
     <ul><li><span data-nmsg>59</span> mensagens prontas pra copiar, com o horário de cada uma</li><li><span data-nart>40</span> artes com a sua logo, pra baixar em alta</li><li><span data-nvid>7</span> roteiros de vídeo com a melhor hora de postar</li><li>Passo a passo pra criar o grupo e convidar as clientes</li></ul>
-    <p class="up">Sem reunião. Você usa no seu ritmo.</p><p class="conta" data-c="297"></p></div>
+    <p class="up">Sem reunião. Você usa no seu ritmo.</p></div>
   </div>
   <details class="whotab rv" open><summary>Comparar quem faz o quê</summary><table><thead><tr><th>A gente faz por você?</th><th>Kit</th><th>A gente posta</th></tr></thead><tbody>
    <tr><td>Escreve e desenha</td><td class="yk">✓</td><td class="yk">✓</td></tr>
@@ -4480,22 +4556,22 @@ function roteiro(){
  const st0=(typeof startOf==='function')?startOf(0):new Date(),MESN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][st0.getMonth()],epoca=st0.getMonth()===11?'de fim de ano':'de começo de ano';
  const S=D.servs,nm=D.nome,ig=D.ig?'@'+D.ig:'o nosso Instagram',noP=D.pres===-1,pres=noP?'':PRES[D.pres||0][1],many=S.length>1;
  const tail=` Posso te mandar o link? No grupo, quem participa vê o número das outras. Se não quiser receber, é só responder SAIR.`;
- const conv1=`Oi, tudo bem? Aqui é a [seu nome], da ${nm} 💛\n\nTô passando pra te convidar pro nosso Grupo VIP no WhatsApp. É lá que vai sair a nossa Black Verão, primeiro pra quem já é cliente ✨\n\nQuer entrar? Me responde SIM que eu te mando o link.\n\nSó um aviso: no grupo, todo mundo vê o número de todo mundo. Se preferir ficar de fora, me responde SAIR.`,conv2=conv1,conv3=`Oi, sumida 💛 Aqui é a [seu nome], da ${nm}. Só pra não passar: o nosso Grupo VIP da Black Verão já está aberto. Quer o link? Me responde SIM.`;
+ const conv1=`Oi, tudo bem? Aqui é a [seu nome], da ${nm} 💛\n\nTô passando pra te convidar pro nosso Grupo VIP no WhatsApp. É lá que vai sair a nossa Black Verão, primeiro pra quem já é cliente ✨\n\nQuer entrar? Me responde SIM que eu te mando o link.\n\nSó um aviso: no grupo, todo mundo vê o número de todo mundo. Se não quiser receber mensagens, me responde SAIR.`,conv2=conv1,conv3=`Oi, sumida 💛 Aqui é a [seu nome], da ${nm}. Só pra não passar: o nosso Grupo VIP da Black Verão já está aberto. Quer o link? Me responde SIM.`;
  let bdn=0,bnn=0;
  const bd=(extra)=>['9h','Grupo','Bom dia',`Bom dia, meninas ☀️${extra?'\n\n'+extra:''}\n\n${(bdn===0||bdn===3)?(bdn===0?'Quem chegou agora, seja muito bem-vinda. Hoje à noite eu mando um recado em vídeo pra vocês. Pode deixar a sua dúvida aqui ou me chamar no privado.':'Quem chegou agora, seja muito bem-vinda. Pode deixar a sua dúvida aqui ou me chamar no privado.'):''}`,'bomdia:'+(bdn++)];
  const bn=(t)=>['21h30','Grupo','Boa noite',`Boa noite, meninas ✨ ${t}`,'boanoite:'+(bnn++)];
  const vid=(hr,t,txt)=>[hr,'Vídeo',t,txt,null];
  const recap=()=>`Recapitulando a Black Verão ✨\n\n${S.map(x=>`• ${x.s}: ${PRC(x)}\n  ${VG(x)?'vagas limitadas · ':''}me manda *${KW(x)}* no privado`).join('\n\n')}${AVALS}`;
  const D1=[
-  ['9h','Status','Vem novidade aí',`Vem novidade aí ✨ A Black Verão da ${nm} sai primeiro pra quem já é cliente. Responde esse status com SIM que eu te mando o convite.`,'vem'],
+  ['9h','Status','Vem novidade aí',`Vem novidade aí ✨ A Black Verão da ${nm} sai primeiro pra quem já é cliente. Responde esse status com SIM que eu te mando o link do grupo.`,'vem'],
   ['8h30','Passo','Crie o grupo VIP antes de tudo',`PASSO A PASSO (2 minutos)\n1. No WhatsApp, toque em Nova conversa e depois em Novo grupo.\n2. Nome do grupo: Grupo VIP · ${nm}\n3. Deixe o grupo aberto pra elas conversarem. O passo de fechar e reabrir aparece aqui no Dia 4.\n4. Toque em Convidar via link e copie o link. É ele que vai no privado.\n5. Na descrição do grupo, coloque o @ do seu Instagram.`,null],
-  ['9h45','Passo','Como mandar os convites',`PASSO A PASSO\n1. É um convite só. Troque [seu nome] pelo seu e mande uma por uma, no privado.\n2. Vá aos poucos: 10 a 20 por vez, e espere as respostas antes de continuar.\n3. Comece por quem falou com você nos últimos meses.\n4. Quem pedir pra sair não recebe mais nada.`,null],
+  ['9h45','Passo','Como mandar os convites',`PASSO A PASSO\n1. É um convite só. Mande uma por uma, no privado. Quem respondeu SIM no seu status já recebe direto a Resposta pra quem disse SIM.\n2. Vá aos poucos: 10 a 20 por vez, e espere as respostas antes de continuar.\n3. Comece por quem falou com você nos últimos meses.\n4. Quem pedir pra sair não recebe mais nada.`,null],
   ['10h','Privado','Convite (mande pra primeira parte das clientes)',conv1,null],
-  ['10h30','Privado','Resposta pra quem disse SIM',`Que bom! 💛 Aqui está o link do grupo VIP:\n${D.lg||'[link do grupo]'}\n\nEntra lá que as condições saem primeiro por aqui.`,'conv'],
+  ['Quando ela responder SIM','Privado','Resposta pra quem disse SIM',`Que bom! 💛 Aqui está o link do grupo VIP:\n${D.lg||'[link do grupo]'}\n\nEntra lá que as condições saem primeiro por aqui.`,'conv'],
   ['12h','Grupo','Boas-vindas',`Oi, meninas, sejam bem-vindas! Aqui é a [seu nome], da ${nm} 💛\n\nCriei esse grupo pra quem já é cliente ver a nossa Black Verão antes de todo mundo.\n\nFunciona assim: eu posto a condição aqui e, se você quiser, me manda no privado a palavra que aparece na oferta. Eu te respondo e explico tudo.\n\nDeixa a notificação ligada pra não perder 🔔`,'bemvinda'],
   ...(D.ig?[['14h','Grupo','"Já segue no Instagram?"',`Meninas, já seguem a gente no Instagram? Lá tem bastidores, cuidados e resultados 💛\n\nSiga ${ig} ✨`,'insta']]:[]),
   ['16h','Privado','Convite (pra quem ainda não recebeu)',conv2,null],
-  vid('18h','Vídeo: "tô montando uma coisa só pra vocês"',`ROTEIRO (40 a 50s, stories)\nGrave no seu espaço, com o celular na altura do rosto. Fale como se fosse um áudio pra uma amiga.\n1. "Oi, meninas, tudo bem? Aqui é a [seu nome], da ${nm}."\n2. "Passando rapidinho pra contar uma novidade: tô montando um grupo VIP no WhatsApp só pra quem já é minha cliente."\n3. "É lá que vai sair a nossa Black Verão. Quem tá no grupo vê as condições antes de todo mundo."\n4. "Eu já comecei a mandar o convite no privado. Se você já fez comigo e ainda não recebeu, me chama aqui que eu te mando o link."\n5. "Um beijo e até já."\nNão precisa decorar. Leia uma vez, feche o app e fale do seu jeito.\nMelhor hora: fim da tarde, quando elas saem do trabalho.`),
+  vid('18h','Vídeo: "tô montando uma coisa só pra vocês"',`ROTEIRO (40 a 50s). Poste no Status do WhatsApp e, se tiver, nos stories do Instagram.\nGrave no seu espaço, com o celular na altura do rosto. Fale como se fosse um áudio pra uma amiga.\n1. "Oi, meninas, tudo bem? Aqui é a [seu nome], da ${nm}."\n2. "Passando rapidinho pra contar uma novidade: tô montando um grupo VIP no WhatsApp só pra quem já é minha cliente."\n3. "É lá que vai sair a nossa Black Verão. Quem tá no grupo vê as condições antes de todo mundo."\n4. "Eu já comecei a mandar o convite no privado. Se você já fez comigo e ainda não recebeu, me chama aqui que eu te mando o link."\n5. "Um beijo e até já."\nNão precisa decorar. Leia uma vez, feche o app e fale do seu jeito.\nMelhor hora: fim da tarde, quando elas saem do trabalho.`),
   ['20h','Grupo','Enquete: o que ela quer conhecer',many?`Me ajuda a montar a Black? 👀\nQual cuidado você quer conhecer melhor?\n\n${S.map(x=>'○ '+x.s).join('\n')}\n○ Quero ver todas as ofertas`:`Me ajuda a montar a Black? 👀\n${S[0].s}: é pra você ou pra dar de presente?\n\n○ Pra mim\n○ Pra dar de presente\n○ As duas coisas 😅`,null],
   bn('Amanhã tem novidade por aqui.')];
  const N=S.length;const anyV=S.some(x=>VG(x)),SOB=anyV?'as vagas que sobraram':'as condições da Black';
@@ -4571,12 +4647,12 @@ function roteiro(){
   ['10h','Grupo','Resumo: último dia de ofertas',dia('ÚLTIMO DIA DE OFERTAS',6),null],
   ...days[6],
   ...(noP?[]:[['14h','Grupo','"Ainda dá tempo do presente?"','Quer saber se ainda tem presente? 🎁 Me chama no privado com a palavra da oferta que eu confiro pra você.',null]]),
-  vid('17h','Vídeo: última chamada',`ROTEIRO (40 a 50s, stories)\n${noP?'Mostre as vagas que restam':'Mostre o placar real'} e depois vire a câmera pra você.\n1. "Oi, meninas, tudo bem? Aqui é a [seu nome]."\n2. "Vim dar o último recado da nossa Black Verão. Ela fecha hoje, às 23h59."\n3. "Se você ficou pensando esses dias e ainda quer, me chama no privado que eu te explico tudo com calma."\n4. "E queria agradecer de coração cada uma que participou e conversou comigo essa semana. Foi muito gostoso."\n5. "Um beijo grande, e a gente se fala por aqui."\nMelhor hora: fim da tarde do último dia.`),
+  vid('17h','Vídeo: última chamada',`ROTEIRO (40 a 50s). Poste no Status do WhatsApp e, se tiver, nos stories do Instagram.\n${noP?'Mostre as vagas que restam':'Mostre o placar real'} e depois vire a câmera pra você.\n1. "Oi, meninas, tudo bem? Aqui é a [seu nome]."\n2. "Vim dar o último recado da nossa Black Verão. Ela fecha hoje, às 23h59."\n3. "Se você ficou pensando esses dias e ainda quer, me chama no privado que eu te explico tudo com calma."\n4. "E queria agradecer de coração cada uma que participou e conversou comigo essa semana. Foi muito gostoso."\n5. "Um beijo grande, e a gente se fala por aqui."\nMelhor hora: fim da tarde do último dia.`),
   ['18h','Grupo','"Fecha hoje, 23h59"','Fecha hoje, 23h59 ✨ Depois disso a Black Verão acaba.','fim'],
   ['20h','Grupo','Enquete: próxima edição','Qual cuidado vocês querem na próxima edição? 👀 Vou montar pensando em vocês.\n\n'+S.map(x=>'○ '+(x.b||x.s)).join('\n')+'\n○ Outro, me conta',null],
   ['21h','Grupo','Último aviso','Últimas horas ⏳ A Black Verão fecha hoje, 23h59. Quem ainda quer garantir, manda a palavra no privado agora.',null],
   ['Amanhã 9h','Grupo','Encerramento','Bom dia, meninas! A Black Verão fechou ontem 💛 Quem comprou, eu já estou agendando. O grupo continua aqui pra próxima edição.'+(D.la?'\n\nSe você já foi atendida aqui, conta no Google como foi ✨ Ajuda outras pessoas a conhecerem o nosso trabalho.\n'+D.la:''),null]];
- const mn=h=>{const m=String(h).match(/(\d+)h(\d*)/);return (m?(+m[1])*60+(+m[2]||0):0)+(/^Amanhã/.test(String(h))?1440:0)};
+ const mn=h=>{if(/^Quando/.test(String(h)))return 630;const m=String(h).match(/(\d+)h(\d*)/);return (m?(+m[1])*60+(+m[2]||0):0)+(/^Amanhã/.test(String(h))?1440:0)};
  const KEEP=/^(LIBEROU|Boas-vindas|Bom dia, hoje|Vem novidade|Resumo)/;const dim=t=>t.replace(/([?!.:…])? ✨(?= |\n|$)/g,(m,p)=>p?p:'.');
  [D1,D2,D3,D4,D5,D6,D7].forEach(d=>d.forEach(r=>{if(r[1]!=='Vídeo'&&r[1]!=='Passo'&&!KEEP.test(r[2]))r[3]=dim(r[3])}));
  {const H=HRT();[D1,D2,D3,D4,D5,D6,D7].forEach(d=>d.forEach(r=>{r[3]=String(r[3]).split('💛').join(H).split('[seu nome]').join((D.dona||'').trim()||'[seu nome]')}))}
@@ -4620,10 +4696,10 @@ function appView(anim){
   const libs=IT.flat().filter(x=>/^LIBEROU/.test(x.t));
   const cal=`<details class="acal"><summary><b>${D.servs.length} ${D.servs.length>1?'ofertas':'oferta'} na sua Black</b><span>abrem ${[...new Set(libs.map(y=>'Dia '+(y.si+1)))].join(', ').replace(/, ([^,]*)$/,' e $1')}</span></summary><ol>${D.servs.map((x,i)=>{const l=libs.find(y=>y.ar==='of:'+i);return `<li><span class="n">${i+1}</span><div><b>${esc(x.s)}</b><small>${D.sp?'Condição no privado':'R$\u00a0'+money(x.por)}${VG(x)?' · '+VG(x)+' vagas':''}</small></div><em>${l?'Dia '+(l.si+1)+', '+l.hr:''}</em></li>`}).join('')}</ol><p>Cada oferta: antes e depois 2 dias antes, apresentação na véspera e LIBEROU! no dia dela. Depois vêm o relembra, a Ressaca Black no Dia 6 e a última chamada no Dia 7.</p></details>`;
   v.innerHTML=`<div class="adays">${DS.map((d,i)=>`<button type="button" class="${i===aday?'on':''}" data-d="${i}"><small>Dia ${i+1}${i===3&&!PAID?' · amostra':lk(i)?' <svg class="lki" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>':(PAID?(IT[i].length&&IT[i].every(x=>DONE.has(x.id))?' ✓':''):' · grátis')}</small><b>${d.t}</b></button>`).join('')}</div>
-   <div class="ahead"><div><small>Dia ${aday+1} · ${dayDate(aday)}</small><b>${DS[aday].t}</b><p>${DS[aday].tx}</p></div><div class="pg"><b>${lk(aday)?(aday===3?'amostra':'prévia'):(()=>{const E=ESSN(IT[aday]);const ed=IT[aday].filter(x=>E.has(x.id)&&DONE.has(x.id)).length;return ed?ed+' de '+E.size+' essenciais':E.size+' essenciais hoje'})()}</b></div></div>
-   ${!PAID&&aday===0?`<div class="awel2"><b>${esc(D.nome)}, a sua Black está pronta</b><button type="button" class="awart" data-goart><span class="awth">${['vem','conv','of:0'].map(k=>{const[x,n]=k.split(':');return `<i>${art(x,n==null?undefined:+n)}</i>`}).join('')}</span>Ver as artes da sua Black ›</button><label class="awn">Seu nome, como as clientes te chamam<input data-dn placeholder="Ex.: Carol" value="${esc(D.dona||'')}"></label><small>Hoje são ${ESSN(IT[0]).size} envios essenciais. Os marcados com Se der tempo são extras</small></div>`:''}
+   <div class="ahead"><div><small>Dia ${aday+1} · ${dayDate(aday)}</small><b>${DS[aday].t}</b><p>${DS[aday].tx}</p></div><div class="pg"><b>${lk(aday)?(aday===3?'amostra':'prévia'):(()=>{const E=ESSN(IT[aday]);const ed=IT[aday].filter(x=>E.has(x.id)&&DONE.has(x.id)).length;return ed?ed+' de '+E.size+' feitos':'Dia '+(aday+1)})()}</b></div></div>
+   ${!PAID&&aday===0?`<div class="awel2"><b>${esc(D.nome)}, a sua Black está pronta</b><button type="button" class="awart" data-goart><span class="awth">${['vem','conv','of:0'].map(k=>{const[x,n]=k.split(':');return `<i>${art(x,n==null?undefined:+n)}</i>`}).join('')}</span>Ver as artes da sua Black ›</button><label class="awn">Seu nome, como as clientes te chamam<input data-dn placeholder="Ex.: Carol" value="${esc(D.dona||'')}"></label><small>Hoje são ${ESSN(IT[0]).size} envios. Os marcados com Se der tempo são extras.</small></div>`:''}
    <div class="acards">${(()=>{const L=IT[aday],cut=false;const ES=ESSN(L);const nx=L.find(x=>ES.has(x.id)&&!DONE.has(x.id)&&!lkI(x))||L.find(x=>!DONE.has(x.id)&&!lkI(x));return (cut?L.slice(0,3):L).map(it=>{let h=cardHTML(it,anim);h=h.replace('<div class="top">',`<div class="top"><span class="esb ${ES.has(it.id)?'e1':'e0'}">${ES.has(it.id)?'Essencial':'Se der tempo'}</span>`);return nx&&it.id===nx.id?h.replace('<div class="ac','<div class="ac now').replace('<details class="psd"','<details class="psd" open').replace('<div class="top">','<div class="top"><span class="nowb">Agora</span>'):h}).join('')+(cut?`<button type="button" class="amore" data-more>Ver mais ${L.length-3} envios do Dia ${aday+1}</button>`:'')})()}</div>
-   ${PAID?'':`<div class="thc"><b>Sem tempo pra postar?</b><p>A nossa equipe posta no seu grupo na hora certa. Você aprova antes e só atende quem chamar.</p><button type="button" class="btn g" data-thb><img src="assets/wa.png" alt="">Quero que postem pra mim · R$ ${PTH()}</button><button type="button" class="thk" data-thk>Prefiro postar eu mesma · Kit R$ ${PKIT()}</button><small>Você fala com a Tatiana no WhatsApp antes de pagar. Preço de lançamento: 30% de desconto pra quem contratar até segunda, 30/11. Se você não aprovar a campanha antes de ir pro grupo, devolvemos 100%.</small><a href="#" data-home class="thh">‹ Voltar pra página inicial</a></div>`}
+   ${PAID?'':`<div class="thc"><b>Sem tempo pra postar?</b><p>A nossa equipe posta no seu grupo na hora certa. Você aprova antes e só atende quem chamar.</p><button type="button" class="btn g" data-thb><img src="assets/wa.png" alt="">Quero que postem pra mim · R$ ${PTH()}</button><button type="button" class="thk" data-thk>Prefiro postar eu mesma · Kit R$ ${PKIT()}</button><small>Você fala com a Tatiana no WhatsApp antes de pagar. Preço de lançamento: 30% de desconto pra quem contratar até segunda, 30/11. Se você não aprovar a campanha antes de ir pro grupo, devolvemos 100%.</small></div>`}
    <div class="anav"><button type="button" data-p ${aday?'':'hidden'}>‹ Dia ${aday}</button><button type="button" data-n class="${!PAID&&aday<6&&lk(aday+1)?'lkn':''}" ${aday<6?'':'hidden'}>${!PAID&&aday<6&&lk(aday+1)?'<svg class="lki" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> ':''}Dia ${aday+2} · ${DS[aday+1]?DS[aday+1].t:''} ›</button></div>${cal}`;
   v.querySelectorAll('.adays button').forEach(b=>b.addEventListener('click',()=>{aday=+b.dataset.d;appView();keepTop();if(aday===3&&!PAID)setTimeout(()=>{const c=document.querySelector(`#appUI .ac[data-id="${SAMPLE}"]`);if(!c)return;const nav=(document.querySelector('nav')||{}).offsetHeight||64;if(innerWidth<=760){const ad=document.querySelector('#appUI .adays');window.scrollBy({top:c.getBoundingClientRect().top-nav-(ad?ad.offsetHeight:0)-6,behavior:'smooth'})}else{const av=$('aView');{const ad=av.querySelector('.adays');av.scrollTo({top:av.scrollTop+c.getBoundingClientRect().top-av.getBoundingClientRect().top-(ad?ad.offsetHeight:0)-16,behavior:'smooth'})}}},350);{const ad=$('aView').querySelector('.adays'),on=ad&&ad.querySelector('.on');if(on)ad.scrollTo({left:on.offsetLeft-(ad.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}}));
   {const tb=v.querySelector('[data-thb]');if(tb)tb.onclick=()=>openBuy('Black Verão da Base');const tk=v.querySelector('[data-thk]');if(tk)tk.onclick=()=>openBuy('Kit da Base')}{const ga=v.querySelector('[data-goart]');if(ga)ga.onclick=()=>{atab='artes';appShell();scrollTo(0,0)}}v.querySelectorAll('.acards .ac').forEach(c=>{if(c.classList.contains('now')||c.classList.contains('lockd'))return;c.classList.add('cmp');const t=c.querySelector('.top'),h=c.querySelector('h4');[t,h].forEach(e=>e&&e.addEventListener('click',()=>c.classList.toggle('open')))});v.querySelector('[data-p]').onclick=()=>{aday=Math.max(0,aday-1);appView()};v.querySelector('[data-n]').onclick=()=>{aday=Math.min(6,aday+1);appView()};
@@ -4790,29 +4866,39 @@ document.querySelectorAll('.case .row3 img').forEach(im=>{im.style.cursor='zoom-
  if(!PROMO_ON()){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.art,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode()){if(/\b[37]97\b/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\b797\b/g,'853').replace(/\b397\b/g,'424')}document.querySelectorAll('[data-c="597"]').forEach(e=>e.dataset.c='853');document.querySelectorAll('[data-c="297"]').forEach(e=>e.dataset.c='424');document.querySelectorAll('.bfx').forEach(e=>e.remove());return}
  const els=[...document.querySelectorAll('[data-bf]')];const pad=x=>String(x).padStart(2,'0');
  const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60),ss=s%60;els.forEach(e=>e.innerHTML=`${d?`<b>${d}</b><i>d</i>`:''}<b>${pad(hh)}</b><i>h</i><b>${pad(mm)}</b><i>m</i><b>${pad(ss)}</b><i>s</i>`);if(end-Date.now()<=0)location.reload()};tick();setInterval(tick,1000)})();
-(function(){const v=document.getElementById('lpVid'),p=document.getElementById('lpPlay');if(!v||!p)return;p.addEventListener('click',()=>{v.controls=true;p.hidden=true;const r=v.play();if(r&&r.catch)r.catch(()=>{})});v.addEventListener('play',()=>{p.hidden=true;v.controls=true})})();
-(function(){const s=document.getElementById('sBuy'),p=document.getElementById('planos');if(!s)return;const f=()=>{const lp=document.body.classList.contains('lpmode');let on=false;if(lp&&scrollY>620){on=true;if(p){const r=p.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>120)on=false}}s.classList.toggle('lpshow',on);if(lp&&!s.dataset.lp){s.dataset.lp=1;const B=s.querySelector('span b'),Sm=s.querySelector('span small'),bt=s.querySelector('.btn');if(B)B.textContent='Monte a sua Black, grátis';if(Sm)Sm.textContent='Você vê o Dia 1 antes de pagar';if(bt)bt.textContent='Começar'}};addEventListener('scroll',f,{passive:true});f();const bt=s.querySelector('.btn');if(bt)bt.addEventListener('click',e=>{if(document.body.classList.contains('lpmode')&&p){e.preventDefault();e.stopImmediatePropagation();const q=document.querySelector('[data-quiz]');if(q)q.click()}},true)})();
+(function(){const v=document.getElementById('lpVid'),p=document.getElementById('lpPlay'),bar=document.getElementById('gvBar'),fl=document.getElementById('gvFill'),tx=document.getElementById('gvTx'),gift=document.getElementById('gvGift'),op=document.getElementById('gvOpen');if(!v||!p)return;let mx=0,got=false;try{got=localStorage.getItem('bvGift')==='1'}catch(e){}
+const unlock=()=>{got=true;try{localStorage.setItem('bvGift','1')}catch(e){}bar.classList.add('ok');tx.textContent='Presente liberado 🎁';fl.style.width='100%';gift.hidden=false;try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}};
+p.addEventListener('click',()=>{p.hidden=true;bar.hidden=false;v.muted=false;const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})})});
+v.addEventListener('click',()=>{if(v.paused)v.play().catch(()=>{});else v.pause()});
+v.addEventListener('timeupdate',()=>{if(v.currentTime>mx+1.2&&!got){v.currentTime=mx;return}mx=Math.max(mx,v.currentTime);if(!got&&v.duration){const k=mx/v.duration;fl.style.width=(k*100).toFixed(1)+'%';const fal=Math.max(0,Math.ceil(v.duration-mx));tx.textContent=fal>1?`Faltam ${fal}s pro seu presente`:'Quase lá…'}});
+v.addEventListener('ended',()=>{if(!got)unlock();else gift.hidden=false});
+if(got){bar.hidden=false;bar.classList.add('ok');tx.textContent='Presente liberado 🎁';fl.style.width='100%';p.querySelector('b').textContent='Rever o vídeo';p.querySelector('small').textContent='presente já liberado'}
+op.addEventListener('click',()=>{if(window.__rol)window.__rol.open()})})();
+(function(){const s=document.getElementById('sBuy'),p=document.getElementById('planos');if(!s)return;const f=()=>{const lp=document.body.classList.contains('lpmode');let on=false;if(lp&&scrollY>620){on=true;if(p){const r=p.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>120)on=false}document.querySelectorAll('.lp .lpcta .btn,.endcta,#gvOpen').forEach(b=>{const q=b.getBoundingClientRect();if(q.height&&q.top<innerHeight&&q.bottom>0)on=false})}s.classList.toggle('lpshow',on);if(lp&&!s.dataset.lp){s.dataset.lp=1;const B=s.querySelector('span b'),Sm=s.querySelector('span small'),bt=s.querySelector('.btn');if(B)B.textContent='Monte a sua Black, grátis';if(Sm)Sm.textContent='Você vê o Dia 1 antes de pagar';if(bt)bt.textContent='Começar'}};addEventListener('scroll',f,{passive:true});f();const bt=s.querySelector('.btn');if(bt)bt.addEventListener('click',e=>{if(document.body.classList.contains('lpmode')&&p){e.preventDefault();e.stopImmediatePropagation();const q=document.querySelector('[data-quiz]');if(q)q.click()}},true)})();
 (function(){const R=document.getElementById('mk'),V=document.getElementById('mkv'),C=document.getElementById('mkc');if(!R||!V||typeof art!=='function')return;
 const LI=[...R.querySelectorAll('.mks li')];const nm=()=>esc((D&&D.nome)||'Clínica Aurora');const of0=()=>{const s=(D.servs||[])[0]||{};return [esc(s.s||'Pacote axila + pernas'),esc(String(s.por||'599'))]};
-const CAP=['Você responde 5 perguntas.','As artes e as mensagens saem com a sua marca.','A gente organiza os 7 dias e você aprova antes.','Uma pessoa da nossa equipe posta no seu grupo. Você atende.'];
+const CAP=['Os convites saem do seu número, no privado.','As clientes entram no seu grupo VIP.','Os pedidos chegam no seu privado.','Você fecha a venda e recebe.'];
+const NM=['Ana Paula','Bia','Camila','Débora','Fernanda','Gabi','Juliana','Larissa','Marina','Paty'],CO=['#e9a3b5','#9ec9e8','#c7b3ea','#f0c38e','#9ed9b8','#e8d28f','#f2a98e','#a9c3f0','#d7a3e0','#b9dc8e'];
+const av=i=>`<i class="mkav" style="background:${CO[i%10]}">${NM[i%10][0]}</i>`;
 const A=(k,n)=>`<div class="mka">${art(k,n)}</div>`;let T=[],run=0;const at=(ms,f)=>T.push(setTimeout(f,ms));
 const S=[
-()=>{const o=of0();V.innerHTML=`<div class="mkf"><small>Monte a sua Black</small><label>Nome da clínica<span id="mkn"></span></label><label>Cor da marca<span class="mkcol"><i></i><i></i><i class="p"></i><i></i></span></label><label>Oferta da Black<span id="mko"></span></label><label>Preço na Black<span id="mkpz"></span></label><em id="mkb">Montar a minha Black</em></div>`;
- const ty=(id,tx,t0,sp)=>{[...tx].forEach((c,i)=>at(t0+i*sp,()=>{const e=document.getElementById(id);if(e)e.textContent=tx.slice(0,i+1)}))};const d=document.createElement('i');d.innerHTML=nm();const n=d.textContent;d.innerHTML=o[0];const s=d.textContent;
- ty('mkn',n,80,18);at(450,()=>{const c=V.querySelector('.mkcol');if(c)c.classList.add('ok')});ty('mko',s,600,12);ty('mkpz','R$ '+o[1],1000,45);at(1450,()=>{const b=document.getElementById('mkb');if(b)b.classList.add('tap')})},
-()=>{V.innerHTML=`<div class="mkg"><small>A sua campanha</small><div class="mkgg">${A('vem')}${A('of',0)}${A('hoje')}${A('fim')}</div><p><b>7 dias</b> de artes, mensagens e roteiros</p></div>`;[...V.querySelectorAll('.mka')].forEach((e,i)=>at(60+i*95,()=>e.classList.add('in')))},
-()=>{const D7=[['Dia 1','Vem aí e convites'],['Dia 2','Antes e depois'],['Dia 3','Apresentação'],['Dia 4','Abre a 1ª oferta'],['Dia 5','Nova condição'],['Dia 6','Ressaca Black'],['Dia 7','Última chamada']];V.innerHTML=`<div class="mkl"><small><img src="assets/logo-thera.png" alt="" onerror="this.remove()">Equipe Black Verão · organizando</small>${D7.map(d=>`<div class="mkr"><b>${d[0]}</b><span>${d[1]}</span><i>✓</i></div>`).join('')}<p>Você aprova antes de ir pro grupo</p></div>`;[...V.querySelectorAll('.mkr')].forEach((e,i)=>at(100+i*190,()=>e.classList.add('in')));at(1650,()=>{const p=V.querySelector('.mkl p');if(p)p.classList.add('in')})},
-()=>{V.innerHTML=`<div class="mkw"><header><span>VIP</span><div><b>Grupo VIP · ${nm()}</b><small>grupo de clientes</small></div></header><div class="mkm"><div class="mkpo">${A('vem')}<small>${nm()} · admin</small></div><div class="mkpo">${A('of',0)}<small>${nm()} · admin</small></div><div class="mkcl"><b>Ana Paula</b>Eu quero! 🙋‍♀️</div><div class="mkcl"><b>Camila</b>Ainda tem vaga?</div><em>Você só atende</em></div></div>`;const M=V.querySelector('.mkm');[...M.children].forEach((e,i)=>at(150+i*480,()=>{e.classList.add('in');M.scrollTop=M.scrollHeight}))}];
-const DUR=[1900,2600,2600,3300];let cur=0;
+()=>{V.innerHTML=`<div class="mkcv"><header><b>Conversas</b><span>Convite da Black</span></header>${NM.slice(0,8).map((n,i)=>`<div class="mkrow">${av(i)}<div><b>${n}</b><span class="mkst">Oi, tudo bem? Aqui é da ${nm()} 💛</span></div><em class="mkck">✓✓</em><s class="mksim">SIM</s></div>`).join('')}</div>`;const r=[...V.querySelectorAll('.mkrow')];r.forEach((e,i)=>{at(80+i*170,()=>e.classList.add('in'));at(380+i*170,()=>e.classList.add('rd'));if(i%3!==2)at(900+i*190,()=>e.classList.add('ok'))})},
+()=>{V.innerHTML=`<div class="mkw"><header><span>VIP</span><div><b>Grupo VIP · ${nm()}</b><small><i id="mkcnt">12</i> participantes</small></div></header><div class="mkm" id="mkm"></div></div>`;const M=document.getElementById('mkm'),c=document.getElementById('mkcnt');let n=12;const add=h=>{M.insertAdjacentHTML('beforeend',h);const e=M.lastElementChild;requestAnimationFrame(()=>e.classList.add('in'));M.scrollTop=M.scrollHeight};
+ NM.forEach((x,i)=>at(60+i*130,()=>{add(`<p class="mksys">${x} entrou</p>`);n+=1+((i*7)%4);c.textContent=n}));at(1450,()=>add(`<div class="mkpo">${A('vem')}</div>`));at(2050,()=>add(`<div class="mkpo">${A('of',0)}</div>`))},
+()=>{const Q=['Eu quero! 🙋‍♀️','Ainda tem vaga?','Quero a axila ✨','Me separa uma 💛','EU QUERO','Posso levar minha irmã?','Quero!! 😍','Como faço pra garantir?'];V.innerHTML=`<div class="mknt"><div class="mklock"><b id="mkhr">12:01</b><small>Abriu a 1ª oferta</small></div><div class="mkns" id="mkns"></div><span class="mkbdg" id="mkbdg">0</span></div>`;const B=document.getElementById('mkns'),bd=document.getElementById('mkbdg');let k=0;
+ Q.forEach((q,i)=>at(120+i*260,()=>{B.insertAdjacentHTML('afterbegin',`<div class="mkn">${av(i+2)}<div><b>${NM[(i+2)%10]}</b><span>${q}</span></div><small>agora</small></div>`);const e=B.firstElementChild;requestAnimationFrame(()=>e.classList.add('in'));k+=2+i%3;bd.textContent=k;bd.classList.remove('pp');void bd.offsetWidth;bd.classList.add('pp');try{navigator.vibrate&&R.dataset.vib&&navigator.vibrate(6)}catch(e){}}))},
+()=>{const o=of0();V.innerHTML=`<div class="mkw mkpv"><header>${av(1)}<div><b>${NM[1]}</b><small>online</small></div></header><div class="mkm" id="mkm2"></div></div>`;const M=document.getElementById('mkm2');const add=(h,c)=>{M.insertAdjacentHTML('beforeend',`<div class="${c}">${h}</div>`);const e=M.lastElementChild;requestAnimationFrame(()=>e.classList.add('in'));M.scrollTop=M.scrollHeight};
+ at(100,()=>add(`Quero o ${o[0]} 💛`,'mkcl'));at(650,()=>add(`Oba! Te mando o Pix aqui 💛`,'mkme'));at(1200,()=>add(`<b>Pix recebido</b>R$ ${o[1]},00`,'mkpix'));at(1800,()=>add(`<b>📅 Agendado</b>Sábado, 10h`,'mkag'));at(2350,()=>add(`Obrigada!! Amei a Black 😍`,'mkcl'))}];
+const DUR=[2700,2900,2600,3200];let cur=0;
 function go(i){T.forEach(clearTimeout);T=[];cur=i;LI.forEach((l,k)=>l.classList.toggle('on',k===i));C.textContent=CAP[i];V.classList.remove('sw');void V.offsetWidth;V.classList.add('sw');S[i]();if(run)at(DUR[i],()=>go((i+1)%4))}
 LI.forEach((l,i)=>l.addEventListener('click',()=>go(i)));
 if(window.IntersectionObserver){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!run){run=1;go(cur)}else if(!e.isIntersecting&&run){run=0;T.forEach(clearTimeout);T=[]}})},{threshold:.35}).observe(R)}else{run=1}
-S[0]();window.__mk=go})();
+go(0);window.__mk=go})();
 if(!PAID&&!document.body.classList.contains('lpmode')&&!document.body.classList.contains('standalone'))document.body.classList.add('standalone');document.addEventListener('click',e=>{const b=e.target.closest('[data-home]');if(!b)return;e.preventDefault();document.body.classList.remove('standalone');document.body.classList.add('lpmode');try{history.replaceState(null,'',location.pathname)}catch(_){}scrollTo(0,0)});
-(function(){const R=document.getElementById('rol');if(!R||!PROMO_ON())return;const S=document.getElementById('rolS'),GO=document.getElementById('rolGo'),P=document.getElementById('rolP'),RES=document.getElementById('rolRes'),CF=document.getElementById('rolCf');
-const SL=['30% OFF','10% OFF','20% OFF','15% OFF','30% OFF','10% OFF','20% OFF','15% OFF'],COL=['#c8f24a','#111614','#0f3a25','#1b2420','#ffcf3a','#111614','#0f3a25','#1b2420'],TX=['#06120a','#fff','#fff','#fff','#06120a','#fff','#fff','#fff'];
+(function(){const R=document.getElementById('rol');if(!R)return;const S=document.getElementById('rolS'),GO=document.getElementById('rolGo'),P=document.getElementById('rolP'),RES=document.getElementById('rolRes'),CF=document.getElementById('rolCf');
+const W1=PROMO_ON()?'+30% OFF':'PRONTO',SL=[['DIA 1','GRÁTIS',W1],['10%','OFF'],['20%','OFF'],['15%','OFF'],['DIA 1','GRÁTIS',W1],['10%','OFF'],['20%','OFF'],['15%','OFF']],COL=['#c8f24a','#111614','#0f3a25','#1b2420','#ffcf3a','#111614','#0f3a25','#1b2420'],TX=['#06120a','#fff','#fff','#fff','#06120a','#fff','#fff','#fff'];
 const N=SL.length,A=360/N,pt=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
-let h='<g id="rolG">';for(let i=0;i<N;i++){const a0=i*A-A/2,a1=a0+A,[x0,y0]=pt(a0,100),[x1,y1]=pt(a1,100);h+=`<path d="M0 0L${x0} ${y0}A100 100 0 0 1 ${x1} ${y1}Z" fill="${SL[i]==='30% OFF'?'url(#rg30)':COL[i]}"/><g transform="rotate(${i*A})"><text x="0" y="-62" text-anchor="middle" fill="${TX[i]}" font-family="Archivo,Inter,sans-serif" font-weight="900" font-size="${SL[i]==='30% OFF'?15:12.5}" style="font-stretch:120%">${SL[i].split(' ')[0]}</text><text x="0" y="-48" text-anchor="middle" fill="${TX[i]}" font-family="Inter,sans-serif" font-weight="800" font-size="7.5" letter-spacing="1.2">OFF</text></g>`}
+let h='<g id="rolG">';for(let i=0;i<N;i++){const a0=i*A-A/2,a1=a0+A,[x0,y0]=pt(a0,100),[x1,y1]=pt(a1,100);h+=`<path d="M0 0L${x0} ${y0}A100 100 0 0 1 ${x1} ${y1}Z" fill="${SL[i].length===3?'url(#rg30)':COL[i]}"/><g transform="rotate(${i*A})"><text x="0" y="-62" text-anchor="middle" fill="${TX[i]}" font-family="Archivo,Inter,sans-serif" font-weight="900" font-size="${SL[i].length===3?13:15}" style="font-stretch:120%">${SL[i][0]}</text><text x="0" y="-48" text-anchor="middle" fill="${TX[i]}" font-family="Inter,sans-serif" font-weight="800" font-size="${SL[i].length===3?9:7.5}" letter-spacing=".8">${SL[i][1]}</text>${SL[i][2]?`<text x="0" y="-38" text-anchor="middle" fill="${TX[i]}" font-family="Inter,sans-serif" font-weight="800" font-size="6.5">${SL[i][2]}</text>`:''}</g>`}
 for(let i=0;i<N;i++){const[x,y]=pt(i*A-A/2,100);h+=`<circle cx="${x}" cy="${y}" r="3.4" fill="#fff" class="rold"/>`}
 h+='</g><circle r="104" fill="none" stroke="#0b0f0d" stroke-width="8"/><circle r="108.5" fill="none" stroke="url(#rg)" stroke-width="2.5"/><defs><linearGradient id="rg30" x1="0" x2="1"><stop offset="0" stop-color="#25d366"/><stop offset=".55" stop-color="#c8f24a"/><stop offset="1" stop-color="#ffcf3a"/></linearGradient><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#25d366"/><stop offset=".55" stop-color="#c8f24a"/><stop offset="1" stop-color="#ffcf3a"/></linearGradient></defs>';S.innerHTML=h;const G=S.querySelector('#rolG');const S0=A*3;G.style.transform=`rotate(${S0}deg)`;
 let AC=null;const tick=(f,g,d)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
@@ -4820,15 +4906,14 @@ const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function confetti(){const c=CF,x=c.getContext('2d');const W=c.width=innerWidth*2,H=c.height=innerHeight*2;const C=['#25d366','#c8f24a','#ffcf3a','#fff'];const ps=Array.from({length:150},(_,i)=>({x:W/2,y:H*.42,vx:(Math.random()-.5)*46,vy:-Math.random()*44-10,s:8+Math.random()*14,r:Math.random()*6,vr:(Math.random()-.5)*.5,c:C[i%4],l:1}));let t0=performance.now();(function f(n){const dt=Math.min(32,n-t0)/16;t0=n;x.clearRect(0,0,W,H);let al=0;ps.forEach(p=>{p.vy+=1.1*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.y>H*.75)p.l-=.02*dt;if(p.l>0){al++;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}});if(al)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)}
 let spun=false;function spin(){if(spun)return;spun=true;GO.disabled=true;R.classList.add('spin');const target=4;const end=360*6-target*A+(Math.random()*16-8);const D=5200,t0=performance.now();let last=0;
  (function f(n){const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3.6),a=S0+(end-S0)*e;G.style.transform=`rotate(${a}deg)`;const st=Math.floor((a+A/2)/A);if(st!==last){last=st;tick(900+Math.random()*200,.07,.04);vib(4);P.classList.remove('fl');void P.offsetWidth;P.classList.add('fl')}if(k<1)requestAnimationFrame(f);else done()})(t0)}
-function done(){R.classList.remove('spin');R.classList.add('won');try{localStorage.setItem('bvRol','1')}catch(e){}[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tick(f,.12,.35),i*110));vib([30,40,30,40,80]);confetti();document.getElementById('rolK').textContent='Desconto do mês Black';document.getElementById('rolH').innerHTML='<em>30% OFF</em> pra sua clínica';RES.hidden=false;const n=document.getElementById('rolN'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);n.textContent=Math.round(853-(853-PTH())*e);if(k<1)requestAnimationFrame(f)})(t0);const ch=document.getElementById('rolChip');if(ch)ch.textContent='30% off aplicado ✓'}
+function done(){R.classList.remove('spin');R.classList.add('won');try{localStorage.setItem('bvRol','1')}catch(e){}[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tick(f,.12,.35),i*110));vib([30,40,30,40,80]);confetti();document.getElementById('rolK').textContent='Você ganhou';document.getElementById('rolH').innerHTML=PROMO_ON()?'<em>Dia 1 grátis</em> + 30% off':'<em>Dia 1 grátis</em> da sua Black';RES.hidden=false;const ch=document.getElementById('rolChip');if(ch)ch.textContent='Dia 1 liberado ✓'}
 function open(){R.hidden=false;requestAnimationFrame(()=>R.classList.add('on'));document.documentElement.style.overflow='hidden'}
 function close(){R.classList.remove('on');document.documentElement.style.overflow='';setTimeout(()=>{R.hidden=true},300)}
 GO.addEventListener('click',spin);S.addEventListener('click',spin);document.getElementById('rolX').addEventListener('click',close);R.addEventListener('click',e=>{if(e.target===R)close()});
-document.getElementById('rolCta').addEventListener('click',()=>{close();setTimeout(()=>{const q=document.querySelector('.lpcta.top [data-quiz]');if(q)q.click()},320)});
+document.getElementById('rolCta').addEventListener('click',()=>{close();setTimeout(()=>{const q=document.querySelector('[data-quiz]');if(q)q.click()},320)});
 const ch=document.getElementById('rolChip');if(ch)ch.addEventListener('click',open);
 let seen=false;try{seen=localStorage.getItem('bvRol')==='1'}catch(e){}if(seen&&ch)ch.textContent='30% off aplicado ✓';
-const qs=new URLSearchParams(location.search);if(!seen&&document.body.classList.contains('lpmode')&&!qs.has('app')&&!qs.has('quiz')&&!qs.has('norol')){let did=false;const go=()=>{if(did)return;if(document.body.classList.contains('lpmode')&&document.getElementById('qz').classList.contains('off')&&R.hidden){did=true;open()}};addEventListener('scroll',()=>{if(scrollY>1100)go()},{passive:true});setTimeout(go,20000)}
-window.__rol={open,spin}})();
+if(!PROMO_ON())document.querySelectorAll('[data-promo]').forEach(e=>e.remove());window.__rol={open,spin}})();
 (function(){const R=document.getElementById('rgu');if(!R)return;const A=[...R.querySelectorAll('a')],B=document.getElementById('rguBar');const ids=A.map(a=>a.dataset.r);
 let ly=0;const f=()=>{const lp=document.body.classList.contains('lpmode');const up=scrollY<ly-4;if(Math.abs(scrollY-ly)>4){R.classList.toggle('on',lp&&scrollY>560&&up);ly=scrollY}if(!lp)return;let k=0;ids.forEach((id,i)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)k=i});A.forEach((a,i)=>{a.classList.toggle('on',i===k);a.classList.toggle('dn',i<k)});const H=document.documentElement.scrollHeight-innerHeight;B.style.transform=`scaleX(${Math.min(1,Math.max(0,scrollY/H))})`};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
