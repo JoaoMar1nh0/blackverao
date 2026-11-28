@@ -4046,6 +4046,9 @@ body.lpmode .plan.main .tagm{background:linear-gradient(120deg,#25d366,#c8f24a 5
 //# sourceMappingURL=html-to-image.js.map
 </script>
 <script>
+try{if(/[?&]zerar=1/.test(location.search)){localStorage.clear();sessionStorage.clear()}}catch(e){}
+</script>
+<script>
 (()=>{
 const VSL={src:'',poster:'',travar:true}; /* vídeo de abertura: coloque o arquivo em assets/ e o caminho em src. travar=true só libera o botão no fim */
 const SHOW_SLOTS=new URLSearchParams(location.search).has('slots'); /* abra com ?slots pra ver onde entram depoimentos e fotos */
@@ -4942,7 +4945,7 @@ let justPaid=false;if(params.get('acesso')===ACCESS_KEY){try{if(localStorage.get
 if(params.get('d')){try{const x=JSON.parse(decodeURIComponent(escape(atob(params.get('d')))));if(x&&x.nome){D=Object.assign({},DEF,x);syncServ();save();pick=new Set(D.nichos||[D.nicho]);baseSet=true}}catch(e){}}
 try{if(localStorage.getItem('bvb_acesso')==='1'){PAID=true;document.body.classList.add('is-paid');appShell()}}catch(e){}
 let seen=false;try{seen=!!localStorage.getItem('bvb17')}catch(e){}if(seen)baseSet=true;
-if(PAID&&(params.has('acesso')||params.has('d'))){qz.classList.add('off');if(params.has('app')||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('standalone');paint();appShell();heroLoop();notiLoop();if(justPaid)setTimeout(()=>unlock(true),300)}else if(params.has('demo')||params.has('app')||matchMedia('(display-mode: standalone)').matches){qz.classList.add('off');heroLoop();notiLoop();if(params.has('app')||matchMedia('(display-mode: standalone)').matches){document.body.classList.add('standalone');appShell()}}else if(seen){qz.classList.add('off');showGate()}else if(params.has('quiz')){document.body.style.overflow='hidden';qShow(0)}else{qz.classList.add('off');document.body.classList.add('lpmode')}
+if(PAID&&(params.has('acesso')||params.has('d'))){qz.classList.add('off');if(params.has('app')||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('standalone');paint();appShell();heroLoop();notiLoop();if(justPaid)setTimeout(()=>unlock(true),300)}else if(params.has('demo')||params.has('app')||matchMedia('(display-mode: standalone)').matches){qz.classList.add('off');heroLoop();notiLoop();if(params.has('app')||matchMedia('(display-mode: standalone)').matches){document.body.classList.add('standalone');appShell()}}else if(seen&&!params.has('inicio')&&!params.has('zerar')){qz.classList.add('off');showGate()}else if(params.has('quiz')){document.body.style.overflow='hidden';qShow(0)}else{qz.classList.add('off');document.body.classList.add('lpmode')}
 document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{document.body.style.overflow='hidden';qz.classList.remove('off');scrollTo(0,0);qShow(0)}));{const w0=$('lpWa0');if(w0)w0.href=wa('Oi! Quero a equipe postando a Black Verão da minha clínica. Como funciona?')}{const w=$('lpWa');if(w)w.href=wa('Oi! Quero a equipe postando a Black Verão da minha clínica. Como funciona?')}
 document.querySelectorAll('.case .row3 img').forEach(im=>{im.style.cursor='zoom-in';im.addEventListener('click',()=>{$('ovArt').classList.add('on');$('sheetArt').innerHTML=`<button class="x" type="button" data-x>×</button><div class="bigart caseimg"><img src="${im.getAttribute('src')}" alt="${im.alt||''}"></div>`;$('sheetArt').querySelector('[data-x]').onclick=()=>$('ovArt').classList.remove('on')})});
 /* Black Friday da THERA: cronômetro e troca automática de preço */
