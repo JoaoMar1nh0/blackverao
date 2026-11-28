@@ -3697,6 +3697,11 @@ body.lpmode .how li>b{background:linear-gradient(120deg,#25d366,#c8f24a 55%,#ffc
 .art.a4.claro .q-ring{stroke-width:3.2cqw!important;opacity:1!important}
 .art.a4:is(.k-hoje,.k-falta1) .q-ct>.q-lg+*{margin-top:6cqw!important}
 
+.gvplay[hidden],.gvx{display:none!important}
+.gv.gvfull{position:fixed;inset:0;z-index:9000;max-width:none;margin:0;background:#000;padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));grid-template-rows:1fr auto;gap:10px}
+.gv.gvfull .gvw{max-height:none;height:100%;width:auto;aspect-ratio:9/16;max-width:100%;box-shadow:none}
+.gv.gvfull .gvx{display:grid!important;place-items:center;position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:9001;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:400 26px/1 Inter,sans-serif}
+
 </style>
 </head>
 <body>
@@ -3809,7 +3814,7 @@ body.lpmode .how li>b{background:linear-gradient(120deg,#25d366,#c8f24a 55%,#ffc
    <button class="gvplay" id="lpPlay" type="button" aria-label="Assistir o vídeo e liberar o presente"><span class="gvpi"></span><b>Assista e libere um presente</b><small>47 segundos</small></button>
    <div class="gvgift" id="gvGift" hidden><b>🎁 Presente liberado</b><button class="btn g" type="button" id="gvOpen">Abrir o meu presente</button></div>
   </div>
-  <div class="gvbar" id="gvBar" hidden><i id="gvFill"></i><span id="gvTx">Assista até o fim pra liberar o seu presente</span></div>
+  <button class="gvx" id="gvX" type="button" aria-label="Fechar vídeo">×</button><div class="gvbar" id="gvBar" hidden><i id="gvFill"></i><span id="gvTx">Assista até o fim pra liberar o seu presente</span></div>
  </div>
  <div class="lpcta"><button class="btn g" type="button" data-quiz>Montar a minha Black, grátis</button><span class="lppr">Você vê o Dia 1 pronto antes de pagar qualquer coisa.</span></div>
  <div class="mk" id="mk" aria-hidden="true">
@@ -4881,12 +4886,12 @@ document.querySelectorAll('.case .row3 img').forEach(im=>{im.style.cursor='zoom-
  const tick=()=>{let s=Math.max(0,Math.floor((end-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60),ss=s%60;els.forEach(e=>e.innerHTML=`${d?`<b>${d}</b><i>d</i>`:''}<b>${pad(hh)}</b><i>h</i><b>${pad(mm)}</b><i>m</i><b>${pad(ss)}</b><i>s</i>`);if(end-Date.now()<=0)location.reload()};tick();setInterval(tick,1000)})();
 (function(){const v=document.getElementById('lpVid'),p=document.getElementById('lpPlay'),bar=document.getElementById('gvBar'),fl=document.getElementById('gvFill'),tx=document.getElementById('gvTx'),gift=document.getElementById('gvGift'),op=document.getElementById('gvOpen');if(!v||!p)return;let mx=0,got=false;try{got=localStorage.getItem('bvGift')==='1'}catch(e){}
 const unlock=()=>{got=true;try{localStorage.setItem('bvGift','1')}catch(e){}bar.classList.add('ok');tx.textContent='Presente liberado 🎁';fl.style.width='100%';gift.hidden=false;try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}};
-p.addEventListener('click',()=>{p.hidden=true;bar.hidden=false;v.muted=false;const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})})});
+const G=document.getElementById('gv');const full=on=>{G.classList.toggle('gvfull',on);document.documentElement.style.overflow=on?'hidden':''};document.getElementById('gvX').addEventListener('click',()=>{v.pause();full(false)});v.addEventListener('pause',()=>{if(!v.ended&&G.classList.contains('gvfull'))p.hidden=false});v.addEventListener('play',()=>{p.hidden=true});p.addEventListener('click',()=>{p.hidden=true;bar.hidden=false;full(true);v.muted=false;const r=v.play();if(r&&r.catch)r.catch(()=>{v.muted=true;v.play().catch(()=>{})})});
 v.addEventListener('click',()=>{if(v.paused)v.play().catch(()=>{});else v.pause()});
 v.addEventListener('timeupdate',()=>{if(v.currentTime>mx+1.2&&!got){v.currentTime=mx;return}mx=Math.max(mx,v.currentTime);if(!got&&v.duration){const k=mx/v.duration;fl.style.width=(k*100).toFixed(1)+'%';const fal=Math.max(0,Math.ceil(v.duration-mx));tx.textContent=fal>1?`Faltam ${fal}s pro seu presente`:'Quase lá…'}});
-v.addEventListener('ended',()=>{if(!got)unlock();else gift.hidden=false});
+v.addEventListener('ended',()=>{if(!got)unlock();else gift.hidden=false;p.hidden=true});
 if(got){bar.hidden=false;bar.classList.add('ok');tx.textContent='Presente liberado 🎁';fl.style.width='100%';p.querySelector('b').textContent='Rever o vídeo';p.querySelector('small').textContent='presente já liberado'}
-op.addEventListener('click',()=>{if(window.__rol)window.__rol.open()})})();
+op.addEventListener('click',()=>{G.classList.remove('gvfull');document.documentElement.style.overflow='';if(window.__rol)window.__rol.open()})})();
 (function(){const s=document.getElementById('sBuy'),p=document.getElementById('planos');if(!s)return;const f=()=>{const lp=document.body.classList.contains('lpmode');let on=false;if(lp&&scrollY>620){on=true;if(p){const r=p.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>120)on=false}document.querySelectorAll('.lp .lpcta .btn,.endcta,#gvOpen').forEach(b=>{const q=b.getBoundingClientRect();if(q.height&&q.top<innerHeight&&q.bottom>0)on=false})}s.classList.toggle('lpshow',on);if(lp&&!s.dataset.lp){s.dataset.lp=1;const B=s.querySelector('span b'),Sm=s.querySelector('span small'),bt=s.querySelector('.btn');if(B)B.textContent='Monte a sua Black, grátis';if(Sm)Sm.textContent='Você vê o Dia 1 antes de pagar';if(bt)bt.textContent='Começar'}};addEventListener('scroll',f,{passive:true});f();const bt=s.querySelector('.btn');if(bt)bt.addEventListener('click',e=>{if(document.body.classList.contains('lpmode')&&p){e.preventDefault();e.stopImmediatePropagation();const q=document.querySelector('[data-quiz]');if(q)q.click()}},true)})();
 (function(){const R=document.getElementById('mk'),V=document.getElementById('mkv'),C=document.getElementById('mkc');if(!R||!V||typeof art!=='function')return;
 const LI=[...R.querySelectorAll('.mks li')];const nm=()=>esc((D&&D.nome)||'Clínica Aurora');const of0=()=>{const s=(D.servs||[])[0]||{};return [esc(s.s||'Pacote axila + pernas'),esc(String(s.por||'599'))]};
