@@ -4110,6 +4110,33 @@ html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
 .nxt{margin:28px 0 8px;padding:18px;border-radius:18px;border:1px dashed #cfcfcf;text-align:center}.nxt h3{margin:6px 0 12px;font-size:19px;letter-spacing:-.02em}
 .nxtg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.nxtg div{padding:10px 14px;border-radius:12px;background:#f3f3f3}.nxtg b{display:block;font-size:15px}.nxtg small{color:#777}
 .nxt p{margin:10px 0 0;font-size:13px;color:#666}
+/* v5: celular da página igual à VSL */
+.mkm>div{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.4,1)}.mkm>div.in{opacity:1;transform:none}
+.mkm .mka{opacity:1!important;transform:none!important}
+.mkm .mkpo{width:72%;padding:4px 4px 6px}.mkm .mkout{align-self:flex-end}
+.mkcap{margin:5px 3px 0;font:500 11.5px/1.35 Inter,sans-serif;color:#111b21}
+.mkday{align-self:center;background:#e1f3fb;color:#3b5a6a;font:700 10px Inter,sans-serif;border-radius:7px;padding:3px 9px}
+.mkpoll{align-self:flex-end;width:74%;background:#d9fdd3;border-radius:10px;padding:8px 10px;font:500 11.5px Inter,sans-serif;color:#111b21}
+.mkpoll>b{display:block;font-size:12px}.mkpoll>small{display:block;color:#667781;font-size:9.5px;margin:1px 0 4px}
+.mkpl{margin-top:6px}.mkpl span{display:block;font-size:11px}.mkpl i{display:block;height:5px;border-radius:5px;background:rgba(0,0,0,.08);margin-top:3px;overflow:hidden}
+.mkpl em{display:block;height:100%;width:0;background:#25d366;border-radius:5px;transition:width 1.3s cubic-bezier(.3,.8,.3,1)}
+.mknm{display:block;font:700 10px Inter,sans-serif}
+.mkpix{align-self:center;width:84%;background:#fff;border:1px solid #e3ddd0;border-radius:12px;padding:9px 10px;font:600 12px Inter,sans-serif;display:grid;gap:2px;text-align:center}.mkpix b{color:#32bcad;font-size:11px}
+.cstrip p.lk{color:#9a9a9a;font-size:13.5px}
+/* v5: régua compacta no rodapé do quiz, acima dos botões */
+.qnav{flex-wrap:wrap}
+.qf:not(.dk){position:relative;top:auto;flex:0 0 100%;order:-1;margin:0 0 10px!important;padding:9px 12px 10px;border-radius:12px;box-shadow:none}
+.qf:not(.dk) .qfh b{font-size:12.5px}.qf:not(.dk) .qfn{font-size:20px}
+.qf:not(.dk) .qfb{height:6px;margin:6px 0 6px}
+.qf:not(.dk) .qft{min-height:0;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qf:not(.dk).open .qft{-webkit-line-clamp:unset}
+.qf:not(.dk) .qfd{max-height:40vh;overflow:auto}
+.qskip2{white-space:normal!important;max-width:36%;line-height:1.2;text-align:center;font-size:13px!important;margin:0 6px 0 auto!important}
+.gfw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.gfi{border:0;background:none;padding:0;cursor:pointer;text-align:center;font-family:inherit}
+.gfi .gfoto{margin:0 auto}.gfi span{display:block;font:600 12px inherit;margin-top:6px;color:inherit;opacity:.75}
+.wz input.err{outline:2px solid #ff6b5a}
+[data-lg=t] .art .q-lg.q-lgi{height:21cqw!important}
+.gwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;color:#fff;opacity:.85;font-size:14px;text-decoration:underline}.gwa img{width:20px;height:20px}
 
 </style>
 </head>
@@ -4228,7 +4255,7 @@ html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
  <div class="lpcta"><button class="btn g" type="button" data-quiz>Montar a minha Black, grátis</button><span class="lppr">Você vê o Dia 1 pronto antes de pagar qualquer coisa.</span></div>
  <div class="mk" id="mk" aria-hidden="true">
   <p class="mkh">O seu WhatsApp na semana da Black</p>
-  <ol class="mks"><li class="on"><b>1</b>Convites</li><li><b>2</b>Grupo</li><li><b>3</b>Eu quero</li><li><b>4</b>Venda</li></ol>
+  <ol class="mks"><li class="on"><b>1</b>Convite</li><li><b>2</b>Aquece</li><li><b>3</b>Liberou</li><li><b>4</b>Venda</li></ol>
   <div class="mkp"><span class="mkex">Exemplo ilustrativo · clínica fictícia</span><div class="mkscr"><i class="mkisl"></i><div class="mkv" id="mkv"></div></div></div>
   <p class="mkc" id="mkc"></p>
  </div>
@@ -4282,8 +4309,8 @@ html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
  <div class="col pad">
   <div class="head"><div><span class="lab">Como funciona</span><h2>Você aprova. <i>A nossa equipe coloca no ar.</i></h2></div><p class="sub">Você não precisa aprender nada novo. Você manda os convites do seu número, com os lotes que a gente entrega prontos, responde quem chamar no privado e recebe.</p></div>
   <ol class="how">
-   <li><b>Dia 0</b><h4>Você fala com a gente</h4><p>Você manda a logo e a lista de clientes. A lista é apagada quando a campanha acaba.</p></li>
-   <li><b>3 dias úteis</b><h4>Você aprova tudo</h4><p>Cada mensagem e cada arte passam por você antes de ir pro grupo.</p></li>
+   <li><b>Dia 0</b><h4>Você monta a sua Black</h4><p>No app: nome, logo, cores e ofertas. As artes e as mensagens já saem prontas, com a sua marca.</p></li>
+   <li><b>3 dias úteis</b><h4>Você aprova tudo</h4><p>Revisa no app. Quer trocar uma foto ou uma frase? A gente ajusta pra você.</p></li>
    <li><b>7 dias</b><h4>O grupo roda</h4><p>A nossa equipe posta no grupo. Você responde no privado e recebe no Pix.</p></li>
   </ol>
   <p class="teamh"><b>Quem cuida da sua Black</b><span>Você fala direto com a Tatiana.</span></p><div class="team rv">
@@ -4324,13 +4351,13 @@ html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
 <section class="camp" id="campanha"><div class="col pad">
  <div class="head"><p class="eyb">O roteiro dos 7 dias</p><h2>Cada dia, um motivo novo pra cliente voltar.</h2><p class="sub">Uma oferta sozinha some no meio das mensagens. No grupo da Luara teve botox, limpeza de pele, depilação a laser, abdômen e outras condições, cada uma no seu horário. <b>Por isso a sua Black tem de 3 a 6 ofertas.</b></p></div>
  <ol class="cstrip">
-  <li><span>Dia 1</span><b>Convite</b><p>Você manda o convite pra uma parte das clientes hoje e o resto amanhã.</p></li>
-  <li><span>Dia 2</span><b>Antes e depois</b><p>Mais convites no privado e fotos de antes e depois.</p></li>
-  <li><span>Dia 3</span><b>Apresentação</b><p>Você conta quais cuidados entram e tira as dúvidas antes de mostrar o valor. Mais antes e depois e o presente pras primeiras.</p></li>
-  <li class="hot"><span>Dia 4</span><b>Abertura</b><p>A 1ª oferta abre ao meio-dia, a 2ª às 19h30.</p></li>
-  <li><span>Dia 5</span><b>Nova condição</b><p>Abre a 3ª oferta e você mostra as vagas que restam.</p></li>
-  <li><span>Dia 6</span><b>Ressaca Black</b><p>Você mostra as vagas que sobraram e as clientes chamam as amigas.</p></li>
-  <li><span>Dia 7</span><b>Última chamada</b><p>Fecha às 23h59, com contagem regressiva.</p></li>
+  <li><span>Dia 1</span><b>Convite</b><p>Você manda o convite pronto pras suas clientes.</p></li>
+  <li><span>Dia 2</span><b>Antes e depois</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
+  <li><span>Dia 3</span><b>Apresentação</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
+  <li class="hot"><span>Dia 4</span><b>Abertura</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
+  <li><span>Dia 5</span><b>Nova condição</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
+  <li><span>Dia 6</span><b>Ressaca Black</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
+  <li><span>Dia 7</span><b>Última chamada</b><p class="lk">🔒 O passo a passo deste dia libera no app</p></li>
  </ol>
 </div></section>
 <section id="planos" style="background:var(--s1);border-top:1px solid var(--line)">
@@ -5219,15 +5246,16 @@ function wizard(){
   <label class="wzc wzrow wzlk"><span>Logo</span><b>${D.logo?'Trocar':'Enviar'} ›</b><input type="file" accept="image/*" data-wl hidden></label></div>`}
  if(k==='semana'){body=`<h2>Qual semana vai rodar?</h2><p class="wzs">São 7 dias seguidos: 3 aquecendo e 4 vendendo.</p><div class="wzg">${WEEKS.map((w,i)=>{const v=vagaW(i);return `<button type="button" class="wzc wzrow wzopt ${i===(D.wk||0)?'on':''}" data-ww="${i}" ${v===0?'disabled':''}><span>${w[0]}</span><small>${v===null?'':v?v+(v>1?' vagas':' vaga'):'esgotada'}</small><i>✓</i></button>`}).join('')}</div>`}
  if(k==='grupo'){const tem=WZG;body=`<h2>O seu grupo VIP</h2><p class="wzs">É nele que a Black acontece. Você já tem um grupo com as suas clientes?</p><div class="wzg"><button type="button" class="wzc wzrow wzopt ${tem===1?'on':''}" data-wg="1"><span>Sim, já tenho</span><i>✓</i></button><button type="button" class="wzc wzrow wzopt ${tem===0?'on':''}" data-wg="0"><span>Ainda não</span><i>✓</i></button></div>
-  ${tem===0?`<div class="wzg wzsteps"><div class="wzc"><b>1</b><span>No WhatsApp, toque em <em>Nova conversa</em> e depois em <em>Novo grupo</em>.</span></div><div class="wzc"><b>2</b><span>Nome: <em>Grupo VIP · ${nm}</em>. Adicione só você por enquanto.</span></div><div class="wzc"><b>3</b><span>Abra o grupo, toque no nome dele e em <em>Convidar via link</em>. Copie o link.</span></div></div>`:''}
-  ${tem!=null?`<p class="wzs" style="margin-top:18px">Cole aqui o link do grupo. Ele entra sozinho nas mensagens.</p><div class="wzg"><label class="wzc"><span>Link do grupo</span><input data-wlk inputmode="url" placeholder="https://chat.whatsapp.com/..." value="${esc(D.lg||'')}"></label><button type="button" class="wzc wzrow wzpaste" data-wpa><span>Colar o link copiado</span><b>Colar</b></button></div>`:''}`;skip='Faço isso depois'}
+  ${tem===0?`<div class="wzg wzsteps"><div class="wzc"><b>1</b><span>No WhatsApp, toque em <em>Nova conversa</em> e depois em <em>Novo grupo</em>.</span></div><div class="wzc"><b>2</b><span>Nome: <em>Grupo VIP · ${nm}</em>. Não precisa adicionar ninguém agora.</span></div><div class="wzc"><b>3</b><span>Abra o grupo, toque no nome dele e em <em>Convidar via link</em>. Copie o link.</span></div></div>`:''}
+  ${tem!=null?`<p class="wzs" style="margin-top:18px">Cole aqui o link do grupo. Ele entra sozinho nas mensagens.</p><div class="wzg"><label class="wzc"><span>Link do grupo</span><input data-wlk inputmode="url" placeholder="https://chat.whatsapp.com/..." value="${esc(D.lg||'')}"></label><button type="button" class="wzc wzrow wzpaste" data-wpa><span>Colar o link copiado</span><b>Colar</b></button></div>`:''}`;body+=`<p class="wzs" style="margin-top:22px">A foto do grupo muda conforme a Black avança. Baixe e troque no dia certo:</p><div class="gfw">${GF.map((g,i)=>`<button type="button" class="gfi" data-gf="${i}">${gFoto(i,104)}<span>${g[2]}</span></button>`).join('')}</div>`;skip=''}
  if(k==='convite'){const t=wzInvite();body=`<h2>Esse é o seu convite</h2><p class="wzs">Mande no privado, uma cliente por vez. Quem responder SIM recebe o link do grupo.</p><div class="wzbub"><div class="wzbh"><span class="wzlg sm">${LG}</span><b>${nm}</b></div><p>${esc(t).replace(/\n/g,'<br>')}</p><small>agora ✓✓</small></div><div class="wzg"><button type="button" class="wzc wzrow wzlk" data-wcp><span>Copiar o convite</span><b>›</b></button><a class="wzc wzrow wzlk" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}"><span><img src="assets/wa.png" alt="">Abrir no WhatsApp</span><b>›</b></a></div>`;cta='Já entendi'}
  if(k==='alarme'){const r=wzIcs();body=`<div class="wzhero"><div class="wzbell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg></div><h2>O celular te avisa na hora de postar</h2><p class="wzs">São ${r.n} lembretes nos 7 dias, cada um 10 minutos antes do post. Vão pra agenda do seu celular, com alarme.</p></div><div class="wzg"><button type="button" class="wzc wzrow wzlk wzhi" data-wal><span>${D.alarme?'Lembretes adicionados ✓':'Colocar os lembretes na agenda'}</span><b>›</b></button></div><p class="wzs wzsm">No iPhone, abra o arquivo e toque em <em>Adicionar tudo</em>. No Android, ele abre no Google Agenda.</p>`;skip='Agora não'}
  if(k==='pronto'){const ok=[['Nome nas mensagens',!!D.dona],['Visual com a sua logo',!!D.logo],['Semana escolhida',true],['Link do grupo',!!D.lg],['Lembretes com alarme',!!D.alarme]];body=`<div class="wzhero"><div class="wzlg big">${LG}</div><h1>Tudo pronto ✨</h1><p>A sua Black Verão está montada. Agora é seguir o dia a dia.</p></div><div class="wzg">${ok.map(o=>`<div class="wzc wzrow"><span>${o[0]}</span><i class="${o[1]?'y':'n'}">${o[1]?'✓':'depois'}</i></div>`).join('')}</div>`;cta='Abrir a minha campanha'}
  el.innerHTML=`<div class="wz">${top}<div class="wzb0">${body}</div><div class="wzf"><button type="button" class="wzgo" data-wgo>${cta}</button>${skip?`<button type="button" class="wzsk" data-wsk>${skip}</button>`:''}</div></div>`;
  const q=s=>el.querySelector(s),qa=s=>el.querySelectorAll(s),go=d=>{WZ=Math.max(0,Math.min(WZS.length-1,WZ+d));wizard();scrollTo(0,0)};
  const re=()=>{save();paint();wizard()};
- q('[data-wgo]').onclick=()=>{if(k==='nome'&&!(D.dona||'').trim()){const i=q('[data-wn]');i.focus();toast('Escreve o seu nome pra ele entrar nas mensagens');return}if(k==='pronto'){D.cfg=1;save();atab='dias';aday=0;appShell();scrollTo(0,0);return}go(1)};
+ q('[data-wgo]').onclick=()=>{if(k==='grupo'&&!/chat\.whatsapp\.com\//i.test(D.lg||'')){const i=q('[data-wlk]');if(i){i.focus();i.classList.add('err')}toast('Crie o grupo e cole o link pra liberar a sua campanha');return}if(k==='nome'&&!(D.dona||'').trim()){const i=q('[data-wn]');i.focus();toast('Escreve o seu nome pra ele entrar nas mensagens');return}if(k==='pronto'){D.cfg=1;save();atab='dias';aday=0;appShell();scrollTo(0,0);return}go(1)};
+ qa('[data-gf]').forEach(b=>b.onclick=()=>gFotoDL(+b.dataset.gf));
  const sk=q('[data-wsk]');if(sk)sk.onclick=()=>go(1);const bk=q('[data-wb]');if(bk)bk.onclick=()=>go(-1);
  const wn=q('[data-wn]');if(wn)wn.oninput=()=>{D.dona=wn.value.trim().slice(0,30);save()};
  qa('[data-we]').forEach(b=>b.onclick=()=>{D.estilo=b.dataset.we;re()});
@@ -5241,6 +5269,13 @@ function wizard(){
  const al=q('[data-wal]');if(al)al.onclick=()=>{wzAlarm();setTimeout(wizard,300)};
 }
 function openWizard(){WZ=0;WZG=D.lg?1:null;wizard();scrollTo(0,0)}
+
+/* foto do grupo por fase (aquecimento, é hoje, últimas horas) */
+const GF=[['Aquecendo','A Black Verão vem aí','Dias 1 a 3'],['É hoje!','A Black Verão abriu','Dia 4'],['Últimas horas','A Black Verão fecha hoje','Dia 7']];
+function gFoto(i,sz){const g=GF[i],c=D.cor||'#d9b064',lg=D.logo?`<img src="${D.logo}" style="max-width:${sz*.36}px;max-height:${sz*.22}px;object-fit:contain;display:block">`:`<b style="font:800 ${sz*.11}px Inter,sans-serif;color:#fff">${esc(ini(D.nome))}</b>`;
+ return `<div class="gfoto" style="width:${sz}px;height:${sz}px;border-radius:${sz*.06}px;background:radial-gradient(120% 90% at 50% 0%,${c}88,#0b0b0b 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${sz*.04}px;color:#fff;text-align:center;font-family:Inter,sans-serif;overflow:hidden"><div style="background:${D.lgm&&D.lgm.dk?'#fff':'rgba(255,255,255,.12)'};padding:${sz*.03}px ${sz*.05}px;border-radius:${sz*.04}px">${lg}</div><div style="font:900 ${sz*.13}px/1 Inter,sans-serif;letter-spacing:-.03em">${g[0]}</div><div style="font:700 ${sz*.055}px Inter,sans-serif;color:${c}">${g[1]}</div><div style="font:600 ${sz*.042}px Inter,sans-serif;opacity:.7;letter-spacing:.08em">GRUPO VIP · ${esc(String(D.nome||'').toUpperCase())}</div></div>`}
+async function gFotoDL(i){if(!window.htmlToImage){toast('Não deu pra gerar a imagem aqui. Tente de novo.');return}const box=document.createElement('div');box.style.cssText='position:fixed;left:-99999px;top:0;z-index:-1';box.innerHTML=gFoto(i,1080);document.body.appendChild(box);
+ try{await (document.fonts&&document.fonts.ready);const blob=await htmlToImage.toBlob(box.firstElementChild,{pixelRatio:1,cacheBust:true});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='foto-do-grupo-'+(i+1)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},3000);toast('Foto do grupo salva')}catch(e){toast('Não deu pra gerar a imagem aqui. Tente de novo.')}finally{box.remove()}}
 /* ---------- questionário (5 passos) ---------- */
 const qz=$('qz');let qs=0;const QN=5;
 const NSUB={"laser": "pacotes por área", "estetica": "limpeza, peeling, microagulhamento", "corporal": "criolipólise, drenagem, modeladora", "injet": "botox, preenchimento, bioestimulador", "capilar": "queda, detox, crescimento", "micro": "sobrancelha, lábios e olhos", "massagem": "relaxante, drenagem, spa", "cilios": "extensão, lifting e design", "bronze": "natural, fita ou a jato"};
@@ -5356,19 +5391,26 @@ op.addEventListener('click',()=>{G.classList.remove('gvfull');document.documentE
 (function(){const s=document.getElementById('sBuy'),p=document.getElementById('planos');if(!s)return;const f=()=>{const lp=document.body.classList.contains('lpmode');let on=false;if(lp&&scrollY>620){on=true;if(p){const r=p.getBoundingClientRect();if(r.top<innerHeight*.7&&r.bottom>120)on=false}document.querySelectorAll('.lp .lpcta .btn,.endcta,#gvOpen').forEach(b=>{const q=b.getBoundingClientRect();if(q.height&&q.top<innerHeight&&q.bottom>0)on=false})}s.classList.toggle('lpshow',on);if(lp&&!s.dataset.lp){s.dataset.lp=1;const B=s.querySelector('span b'),Sm=s.querySelector('span small'),bt=s.querySelector('.btn');if(B)B.textContent='Monte a sua Black, grátis';if(Sm)Sm.textContent='Você vê o Dia 1 antes de pagar';if(bt)bt.textContent='Montar grátis'}};addEventListener('scroll',f,{passive:true});f();const bt=s.querySelector('.btn');if(bt)bt.addEventListener('click',e=>{if(document.body.classList.contains('lpmode')&&p){e.preventDefault();e.stopImmediatePropagation();const q=document.querySelector('[data-quiz]');if(q)q.click()}},true)})();
 (function(){const R=document.getElementById('mk'),V=document.getElementById('mkv'),C=document.getElementById('mkc');if(!R||!V||typeof art!=='function')return;
 const LI=[...R.querySelectorAll('.mks li')];const nm=()=>esc((D&&D.nome)||'Clínica Aurora');const of0=()=>{const s=(D.servs||[])[0]||{};return [esc(s.s||'Pacote axila + pernas'),esc(String(s.por||'599'))]};
-const CAP=['Os convites saem do seu número, no privado.','As clientes entram no seu grupo VIP.','Os pedidos chegam no seu privado.','Você fecha a venda e recebe.'];
+const CAP=['O convite vai do seu número, com a arte e a mensagem prontas.','No grupo, a Black aquece: arte, mensagem e enquete.','No dia da oferta, as clientes comentam no grupo.','Você chama no privado, combina o horário e recebe.'];
 const NM=['Ana Paula','Bia','Camila','Débora','Fernanda','Gabi','Juliana','Larissa','Marina','Paty'],CO=['#e9a3b5','#9ec9e8','#c7b3ea','#f0c38e','#9ed9b8','#e8d28f','#f2a98e','#a9c3f0','#d7a3e0','#b9dc8e'];
 const av=i=>`<i class="mkav" style="background:${CO[i%10]}">${NM[i%10][0]}</i>`;
 const A=(k,n)=>`<div class="mka">${art(k,n)}</div>`;let T=[],run=0;const at=(ms,f)=>T.push(setTimeout(f,ms));
+const KWm=()=>{try{return esc(KW((D.servs||[])[0]||{}))}catch(e){return 'EU QUERO'}};
+const chat=(hd)=>{V.innerHTML=`<div class="mkw">${hd}<div class="mkm" id="mkm"></div></div>`;const M=document.getElementById('mkm');return (h,c)=>{M.insertAdjacentHTML('beforeend',`<div class="${c||''}">${h}</div>`);const e=M.lastElementChild;requestAnimationFrame(()=>e.classList.add('in'));requestAnimationFrame(()=>M.scrollTo({top:M.scrollHeight,behavior:'smooth'}))}};
+const GH=()=>`<header><span>VIP</span><div><b>Grupo VIP · ${nm()}</b><small>187 participantes</small></div></header>`;
 const S=[
-()=>{V.innerHTML=`<div class="mkcv"><header><b>Conversas</b><span>Convite da Black</span></header>${NM.slice(0,8).map((n,i)=>`<div class="mkrow">${av(i)}<div><b>${n}</b><span class="mkst">Oi, tudo bem? Aqui é da ${nm()} 💛</span></div><em class="mkck">✓✓</em><s class="mksim">SIM</s></div>`).join('')}</div>`;const r=[...V.querySelectorAll('.mkrow')];r.forEach((e,i)=>{if(i<3)e.classList.add('in');at(80+i*170,()=>e.classList.add('in'));at(380+i*170,()=>e.classList.add('rd'));if(i%3!==2)at(900+i*190,()=>e.classList.add('ok'))})},
-()=>{V.innerHTML=`<div class="mkw"><header><span>VIP</span><div><b>Grupo VIP · ${nm()}</b><small><i id="mkcnt">12</i> participantes</small></div></header><div class="mkm" id="mkm"></div></div>`;const M=document.getElementById('mkm'),c=document.getElementById('mkcnt');let n=12;const add=h=>{M.insertAdjacentHTML('beforeend',h);const e=M.lastElementChild;requestAnimationFrame(()=>e.classList.add('in'));M.scrollTop=M.scrollHeight};
- NM.forEach((x,i)=>at(60+i*130,()=>{add(`<p class="mksys">${x} entrou</p>`);n+=1+((i*7)%4);c.textContent=n}));at(1450,()=>add(`<div class="mkpo">${A('vem')}</div>`));at(2050,()=>add(`<div class="mkpo">${A('of',0)}</div>`))},
-()=>{const Q=['Eu quero! 🙋‍♀️','Ainda tem vaga?','Quero a axila ✨','Me separa uma 💛','EU QUERO','Posso levar minha irmã?','Quero!! 😍','Como faço pra garantir?'];V.innerHTML=`<div class="mknt"><div class="mklock"><b id="mkhr">12:01</b><small>Abriu a 1ª oferta</small></div><div class="mkns" id="mkns"></div><span class="mkbdg" id="mkbdg">0</span></div>`;const B=document.getElementById('mkns'),bd=document.getElementById('mkbdg');let k=0;
- Q.forEach((q,i)=>at(120+i*260,()=>{B.insertAdjacentHTML('afterbegin',`<div class="mkn">${av(i+2)}<div><b>${NM[(i+2)%10]}</b><span>${q}</span></div><small>agora</small></div>`);const e=B.firstElementChild;requestAnimationFrame(()=>e.classList.add('in'));k+=2+i%3;bd.textContent=k;bd.classList.remove('pp');void bd.offsetWidth;bd.classList.add('pp');try{navigator.vibrate&&R.dataset.vib&&navigator.vibrate(6)}catch(e){}}))},
-()=>{const o=of0();V.innerHTML=`<div class="mkw mkpv"><header>${av(1)}<div><b>${NM[1]}</b><small>online</small></div></header><div class="mkm" id="mkm2"></div></div>`;const M=document.getElementById('mkm2');const add=(h,c)=>{M.insertAdjacentHTML('beforeend',`<div class="${c}">${h}</div>`);const e=M.lastElementChild;requestAnimationFrame(()=>e.classList.add('in'));M.scrollTop=M.scrollHeight};
- at(100,()=>add(`Quero o ${o[0]} 💛`,'mkcl'));at(650,()=>add(`Oba! Te mando o Pix aqui 💛`,'mkme'));at(1200,()=>add(`<b>Pix recebido</b>R$ ${o[1]},00`,'mkpix'));at(1800,()=>add(`<b>📅 Agendado</b>Sábado, 10h`,'mkag'));at(2350,()=>add(`Obrigada!! Amei a Black 😍`,'mkcl'))}];
-const DUR=[2700,2900,2600,3200];let cur=0;
+()=>{const add=chat(`<header>${av(6)}<div><b>Juliana</b><small>online</small></div></header>`);
+ at(80,()=>add(`${A('conv')}<p class="mkcap">Oi, Ju! ✨ Vou abrir um Grupo VIP com a Black Verão da ${nm()}, só pra clientes da casa. Quer entrar? 💛</p>`,'mkpo mkout'));
+ at(1500,()=>add(`Quero!! Me manda o link 😍`,'mkcl'));at(2100,()=>add(`chat.whatsapp.com/vip-black 💛`,'mkme'));at(2700,()=>add(`Juliana entrou no grupo`,'mksys'))},
+()=>{const add=chat(GH());
+ at(80,()=>add(`Dia 1 · Aquecimento`,'mkday'));at(250,()=>add(`${A('vem')}<p class="mkcap">Vem novidade aí ✨ A Black Verão da ${nm()} sai primeiro pra quem já é cliente 💛</p>`,'mkpo mkout'));
+ at(1500,()=>add(`Dia 2`,'mkday'));at(1650,()=>{add(`<b>Qual você quer na Black? 👀</b><small>Selecione uma opção</small>${[['Limpeza de pele',58],['Drenagem',27],['Botox',15]].map(o=>`<div class="mkpl"><span>${o[0]}</span><i><em data-w="${o[1]}"></em></i></div>`).join('')}`,'mkpoll mkout');setTimeout(()=>V.querySelectorAll('.mkpoll em').forEach(e=>e.style.width=e.dataset.w+'%'),350)})},
+()=>{const add=chat(GH());const o=of0();
+ at(80,()=>add(`Dia 4 · Liberou`,'mkday'));at(250,()=>add(`${A('of',0)}<p class="mkcap">Liberou! 🎉 ${o[0]} na condição de verão, só aqui no grupo. Comenta <b>${KWm()}</b> 💛</p>`,'mkpo mkout'));
+ ['Juliana','Camila','Beatriz','Aline','Paty'].forEach((n,i)=>at(1400+i*260,()=>add(`<b class="mknm" style="color:${['#d6336c','#7048e8','#0c8599','#e8590c','#2b8a3e'][i]}">${n}</b>${KWm()}${['  🙋‍♀️','','!!',' 💛',' 😍'][i]}`,'mkcl')))},
+()=>{const add=chat(`<header>${av(6)}<div><b>Juliana</b><small>online</small></div></header>`);
+ at(100,()=>add(`Oi, Ju! Vi seu comentário no grupo 💛 Tenho sábado às 10h, pode ser?`,'mkme'));at(800,()=>add(`Pode sim!! Já te mando o Pix 😍`,'mkcl'));at(1400,()=>add(`<b>Pix recebido</b>Juliana · agora`,'mkpix'));at(2000,()=>add(`<b>📅 Agendado</b>Sábado, 10h`,'mkag'))}];
+const DUR=[3600,3900,3500,3000];let cur=0;
 function go(i){T.forEach(clearTimeout);T=[];cur=i;LI.forEach((l,k)=>l.classList.toggle('on',k===i));C.textContent=CAP[i];V.classList.remove('sw');void V.offsetWidth;V.classList.add('sw');S[i]();if(run)at(DUR[i],()=>go((i+1)%4))}
 LI.forEach((l,i)=>l.addEventListener('click',()=>go(i)));
 if(window.IntersectionObserver){new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!run){run=1;go(cur)}else if(!e.isIntersecting&&run){run=0;T.forEach(clearTimeout);T=[]}})},{threshold:.35}).observe(R)}else{run=1}
@@ -5424,7 +5466,7 @@ A.forEach(a=>a.addEventListener('click',e=>{const el=document.getElementById(a.d
 
 /* ===== v2: logo sem distorção, força da campanha, ajustes de uso ===== */
 // logo: preserva o formato. Só corta margem transparente; logo com fundo (selo) fica inteira, do jeito que veio.
-readLogo=function(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);let out=c;try{const W=c.width,H=c.height,px=g.getImageData(0,0,W,H).data;const opq=[0,(W-1)*4,((H-1)*W)*4,(H*W-1)*4].every(i=>px[i+3]>200);if(!opq){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(px[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1>x0&&y1>y0){const p=4,cx=Math.max(0,x0-p),cy=Math.max(0,y0-p),cw=Math.min(W,x1+p+1)-cx,ch=Math.min(H,y1+p+1)-cy;out=document.createElement('canvas');out.width=cw;out.height=ch;out.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,cw,ch)}}}catch(e){}D.logo=out.toDataURL('image/png');try{LGMETA(D.logo,()=>{save&&save();cb&&cb()})}catch(e){cb&&cb()}};im.src=r.result};r.readAsDataURL(f)};
+readLogo=function(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);let out=c;try{const W=c.width,H=c.height,px=g.getImageData(0,0,W,H).data;const opq=[0,(W-1)*4,((H-1)*W)*4,(H*W-1)*4].every(i=>px[i+3]>200),ar=W/H,sq=ar>.8&&ar<1.25;if(!(opq&&sq)){let x0=W,y0=H,x1=-1,y1=-1;const bgw=opq;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4;if(px[k+3]>20&&!(bgw&&px[k]>240&&px[k+1]>240&&px[k+2]>240)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1>x0&&y1>y0){const p=4,cx=Math.max(0,x0-p),cy=Math.max(0,y0-p),cw=Math.min(W,x1+p+1)-cx,ch=Math.min(H,y1+p+1)-cy;out=document.createElement('canvas');out.width=cw;out.height=ch;out.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,cw,ch)}}}catch(e){}D.logo=out.toDataURL('image/png');try{LGMETA(D.logo,()=>{save&&save();cb&&cb()})}catch(e){cb&&cb()}};im.src=r.result};r.readAsDataURL(f)};
 {const _ls=LGSET;LGSET=function(){_ls();const h=document.documentElement,m=D&&D.logo&&D.lgm;if(m){h.style.setProperty('--lgar',m.ar);h.dataset.lgsq=(m.ar>.8&&m.ar<1.25)?'1':'0'}else{h.style.removeProperty('--lgar');delete h.dataset.lgsq}};try{LGSET()}catch(e){}}
 
 // força da campanha (0 a 100): estrutura da oferta comparada ao mercado. Não é previsão de venda.
@@ -5450,7 +5492,7 @@ function forcaFill(el){const f=FORCA();if(el.dataset.t!==String(f.tot)){el.datas
  const tp=f.tips[0]?f.tips[0][3]:'Campanha bem montada. Agora é com o grupo.';const t=el.querySelector('.qft');if(t.textContent!==tp)t.textContent=tp;
  const dh=f.R.map(r=>`<div><span>${r[0]}</span><b>${r[1]}/${r[2]}</b></div>`).join('')+'<p>A nota mede a estrutura da oferta: procura do procedimento no verão, desconto, preço comparado à média de mercado, oferta de entrada, variedade, tamanho da base, presente e marca. Não é previsão de venda.</p>';const d=el.querySelector('.qfd');if(d.innerHTML!==dh)d.innerHTML=dh}
 const QF=document.createElement('div');QF.id='qForce';QF.className='qf';QF.innerHTML=forcaHTML();QF.addEventListener('click',()=>QF.classList.toggle('open'));
-function qfUpd(){try{const on=qz.querySelector('.qstep.on'),s=on?+on.dataset.s:0;if(!QF.isConnected){const b=$('qBar');(b&&b.parentElement?b.parentElement:qz).insertAdjacentElement('afterend',QF)}const vis=s>=2&&s<=4;QF.style.display=vis?'':'none';if(vis)forcaFill(QF)}catch(e){}}
+function qfUpd(){try{const on=qz.querySelector('.qstep.on'),s=on?+on.dataset.s:0;const vis=s>=2&&s<=4;if(vis){const nv=on.querySelector('.qnav');if(nv&&QF.parentElement!==nv)nv.insertBefore(QF,nv.firstChild)}QF.style.display=vis?'':'none';if(vis)forcaFill(QF)}catch(e){}}
 let qfT=0;const qfQ=()=>{cancelAnimationFrame(qfT);qfT=requestAnimationFrame(qfUpd)};['input','change','click'].forEach(ev=>qz.addEventListener(ev,qfQ,{passive:true}));
 {const _qs=qShow;qShow=function(i){_qs(i);QF.classList.remove('open');qfQ()}}
 // força também na tela "A sua Black está pronta", com atalho pra ajustar
@@ -5476,17 +5518,20 @@ if(!PROMO_ON()){
 // 5) Preços já vêm sugeridos (ela só ajusta). Menos atrito até ver a Black pronta.
 function fillSug(){let ch=false;(D.servs||[]).forEach(x=>{if(D.sp)return;const cat=(SERVS[x.k]||[]).find(y=>y[0]===x.s);if(!(parseInt(x.por)>0)){x.por=String(cat?cat[2]:(x.sug||''));ch=true}if(!(parseInt(x.de)>0)&&parseInt(x.por)>0){x.de=String(cat?cat[1]:Math.round(x.por*1.45/10)*10);ch=true}});return ch}
 {const _qs2=qShow;qShow=function(i){if(i===2&&fillSug()){_qs2(i)}else _qs2(i)}}
-qz.addEventListener('click',e=>{if(e.target.closest('#qServ'))setTimeout(()=>{if(fillSug()){try{servCards()}catch(e){}}},60)},{passive:true});
+{const _sc=servCards;servCards=function(){try{fillSug()}catch(e){}return _sc.apply(this,arguments)}}
 
 // 6) Claro ou escuro já na montagem (antes ficava só nos Ajustes)
 {const sw=$('qSw');if(sw&&!$('qMode')){const m=document.createElement('div');m.id='qMode';m.className='qmode';m.innerHTML='<span>Fundo das artes</span><div><button type="button" data-m="noite">Escuro</button><button type="button" data-m="claro">Claro</button></div><small>Logo sem preto ou fundo escuro? Use o claro.</small>';sw.before(m);const sync=()=>m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(D.estilo==='claro'?'claro':'noite')===b.dataset.m));sync();m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.estilo=b.dataset.m;sync();try{save()}catch(_){}try{fan()}catch(_){}try{paint&&paint()}catch(_){}})}}
 
 fan=function(){const cn=$('qCorN');if(cn)cn.textContent=CORN[D.cor]?'Cor: '+CORN[D.cor]:'Cor personalizada';$('qFan').innerHTML=['conv','of',D.pres===-1?'hoje':'pres'].map((k,i)=>`<div class="f${i}">${art(k,0,D.estilo||'noite')}</div>`).join('')};
 // 7) Black pronta: ela escolhe na hora quem posta
-{const _sg3=showGate;showGate=function(){_sg3.apply(this,arguments);try{let p=$('gPick');if(!p){p=document.createElement('div');p.id='gPick';p.className='gpick';p.innerHTML='<p>E agora, quem posta?</p><button type="button" data-pl="Black Verão da Base" class="gp1"><b>A gente posta pra você</b><small>Você aprova e só atende quem chama</small></button><button type="button" data-pl="Kit da Base" class="gp2"><b>Eu mesma posto</b><small>Kit com tudo pronto no app, 1 toque por post</small></button>';p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{openBuy(b.dataset.pl)}catch(_){}});const anchor=$('gPrev')||$('gRec')||$('gForce')||$('gSub');anchor.insertAdjacentElement('afterend',p)}p.querySelectorAll('button').forEach(b=>b.classList.toggle('rec',b.dataset.pl===(D.base===0?'Kit da Base':'Black Verão da Base')))}catch(e){}}}
+{const _sg3=showGate;showGate=function(){_sg3.apply(this,arguments);try{let p=$('gPick');if(!p){p=document.createElement('div');p.id='gPick';p.className='gpick';p.innerHTML='<p>E agora, quem posta?</p><button type="button" data-pl="Black Verão da Base" class="gp1"><b>A gente posta pra você</b><small>Você aprova e só atende quem chama</small></button><button type="button" data-pl="Kit da Base" class="gp2"><b>Eu mesma posto</b><small>Kit com tudo pronto no app, 1 toque por post</small></button>';p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{openBuy(b.dataset.pl)}catch(_){}});const anchor=$('gPrev')||$('gRec')||$('gForce')||$('gSub');anchor.insertAdjacentElement('afterend',p)}p.querySelectorAll('button').forEach(b=>b.classList.toggle('rec',b.dataset.pl===(D.base===0?'Kit da Base':'Black Verão da Base')));{let w=p.querySelector('.gwa');if(!w){w=document.createElement('a');w.className='gwa';w.target='_blank';w.rel='noopener';w.innerHTML='<img src="assets/wa.png" alt="">Ficou alguma dúvida? Fala com a gente no WhatsApp';p.appendChild(w)}try{w.href=wa(`Oi! Sou da ${D.nome}. Montei a minha Black Verão e quero tirar uma dúvida.`)}catch(e){}}}catch(e){}}}
 // 8) Quanto custaria fora daqui (referência de mercado) e próximas Blacks
 {const pl=document.querySelector('#planos .plans2');if(pl&&!$('anc')){const a=document.createElement('div');a.id='anc';a.className='anc';a.innerHTML='<h3>Quanto custaria fazer por fora</h3><div class="ancg"><div><b>R$ 2.400</b><span>só pras 40 artes, numa média de R$ 60 por arte com designer</span></div><div><b>R$ 2.500 a R$ 5.000</b><span>por mês, uma gestão de conteúdo com texto pronto</span></div><div><b>Poucas vendas</b><span>das suas próprias ofertas já pagam o Kit. A conta com os seus preços aparece na sua Black pronta.</span></div></div><small>Referências de mercado de 2026 para design de redes sociais e gestão de conteúdo (FreelaSemCrise e tabelas de freelancers).</small>';pl.before(a)}
  const fq=document.querySelector('#planos')||document.body;if(!$('nxt')){const n=document.createElement('div');n.id='nxt';n.className='nxt';n.innerHTML='<span class="lab">Vem aí</span><h3>Depois da Black Verão, a próxima Black da sua clínica</h3><div class="nxtg"><div><b>Black Carnaval</b><small>fevereiro</small></div><div><b>Black Dia das Mães</b><small>maio</small></div><div><b>Black Aniversário</b><small>no mês da sua clínica</small></div></div><p>Quem fizer a Black Verão entra primeiro na lista.</p>';fq.querySelector('.col')?fq.querySelector('.col').appendChild(n):fq.appendChild(n)}}
+
+// logo clara (branca) num PNG sem fundo: marca como clara pra ganhar fundo escuro no tema claro e sem caixa branca no escuro
+{const _lm=LGMETA;LGMETA=function(u,done){_lm(u,()=>{try{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=Math.min(160,im.width);c.height=Math.max(1,Math.round(im.height*c.width/im.width));const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);const px=g.getImageData(0,0,c.width,c.height).data;let op=0,lt=0;for(let k=0;k<px.length;k+=4){if(px[k+3]<60)continue;op++;if(.299*px[k]+.587*px[k+1]+.114*px[k+2]>200)lt++}if(D.lgm&&!D.lgm.bg&&op&&lt/op>.7){D.lgm.dk=false;LGSET();try{save()}catch(e){}}done&&done()};im.src=u}catch(e){done&&done()}})}}
 
 window.__bv={__t:{PB,PKB,PTH,PKIT,PSTK,LGSET,ROLW,PROMO_ON},showGate,finish,unlock,closeBuy,$,art:(k,n)=>art(k,n),D:()=>D,rot:()=>roteiro(),items:()=>appItems()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){['ovBuy','ovArt','ovPanel'].forEach(id=>{$(id).classList.remove('on')});document.body.classList.remove('buying')}});
 /* vídeo de abertura (VSL) */
