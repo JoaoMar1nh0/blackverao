@@ -4055,6 +4055,34 @@ html.rolon .pvdev{display:none}
 .wzre{display:block;width:100%;margin:18px 0 10px;min-height:46px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:600 15px Inter,sans-serif}
 body.is-paid .wz~*{display:none}
 .wzsw{gap:9px!important}.wzsw button{width:30px!important;height:30px!important}.wzpaste b{font-size:14px!important;color:#30d158!important}
+/* v2 */
+.qf{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:#0b0b0b;color:#fff;cursor:pointer;font-family:inherit;position:sticky;top:0;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.qf .qfh{display:flex;align-items:baseline;gap:6px}.qf .qfh b{font-size:14px;font-weight:700;opacity:.85;margin-right:auto}
+.qf .qfn{font-size:26px;font-weight:900;letter-spacing:-.03em}.qf .qfh i{font-style:normal;opacity:.55;font-size:13px}
+.qf .qfl{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin-left:8px;background:#25d366;color:#000}
+.qf .qfl.v1{background:#ff6b5a}.qf .qfl.v2{background:#ffcf3a}.qf .qfl.v3{background:#c8f24a}
+.qf .qfb{height:8px;border-radius:9px;background:rgba(255,255,255,.14);margin:8px 0 8px;overflow:hidden}.qf .qfb span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#25d366,#c8f24a 55%,#ffcf3a);transition:width .35s}
+.qf .qft{font-size:13px;line-height:1.35;opacity:.9;margin:0}
+.qf .qfd{display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}.qf.open .qfd{display:block}
+.qf .qfd div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.qf .qfd p{font-size:11.5px;opacity:.6;margin:8px 0 0;line-height:1.35}
+.qf.dk{position:static;margin:14px auto 6px;max-width:420px;text-align:left;border:1px solid rgba(255,255,255,.12)}
+.qf .qfa{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:0;background:#fff;color:#000;font:800 14px inherit;font-family:inherit;cursor:pointer}
+/* logo: sem distorção. Selo (com fundo) fica no formato original; transparente fica inteira (contain) */
+.art img[src^="data:"]{object-fit:contain!important}
+html[data-lgbg="1"] .art .q-lg.q-lgi{aspect-ratio:var(--lgar,1)!important;width:auto!important;padding:0!important;background:none!important;overflow:hidden!important}
+html[data-lgbg="1"] .art .q-lg.q-lgi img{width:100%!important;height:100%!important;object-fit:contain!important}
+html[data-lgsq="1"] .art .q-lg.q-lgi,html[data-lgsq="1"] .art .a3lg.img,html[data-lgsq="1"] .art .a2lg:has(img){aspect-ratio:1!important;width:auto!important;min-width:0!important}
+html[data-lgsq="1"] .art .a3lg.img img,html[data-lgsq="1"] .art .a2lg:has(img) img{width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;object-fit:contain!important}
+/* tabela comparar: colunas alinhadas */
+.whotab table{table-layout:fixed;width:100%}.whotab th:first-child,.whotab td:first-child{width:46%;text-align:left}
+.whotab th:not(:first-child),.whotab td:not(:first-child){text-align:center!important;vertical-align:middle}
+/* assinatura do topo sem corte */
+.lpsup>span:last-child{min-width:0}.lpsup small{white-space:normal!important;display:block}
+.lpbr{flex-wrap:wrap;row-gap:10px}
+#gate{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html[data-lgsq="1"] .art .q-lg.q-lgi{height:17cqw!important;max-width:none!important}
+html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
+.qf .qfh b{white-space:nowrap}
 
 </style>
 </head>
@@ -5366,6 +5394,35 @@ if(!PROMO_ON())document.querySelectorAll('[data-promo]').forEach(e=>e.remove());
 let ly=0,pk=-1,ht=0,peek=false;const f=()=>{const lp=document.body.classList.contains('lpmode');const up=scrollY<ly-4;if(Math.abs(scrollY-ly)>4){if(!peek||up)R.classList.toggle('on',lp&&scrollY>560&&up);ly=scrollY}if(!lp)return;let k=0;ids.forEach((id,i)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)k=i});if(pk>=0&&k!==pk&&scrollY>560){peek=true;R.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>{peek=false;if(!(scrollY<ly-4))R.classList.remove('on')},1700)}pk=k;A.forEach((a,i)=>{a.classList.toggle('on',i===k);a.classList.toggle('dn',i<k)});const H=document.documentElement.scrollHeight-innerHeight;B.style.transform=`scaleX(${Math.min(1,Math.max(0,scrollY/H))})`};
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 A.forEach(a=>a.addEventListener('click',e=>{const el=document.getElementById(a.dataset.r);if(!el)return;e.preventDefault();scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}))})();
+
+/* ===== v2: logo sem distorção, força da campanha, ajustes de uso ===== */
+// logo: preserva o formato. Só corta margem transparente; logo com fundo (selo) fica inteira, do jeito que veio.
+readLogo=function(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);let out=c;try{const W=c.width,H=c.height,px=g.getImageData(0,0,W,H).data;const opq=[0,(W-1)*4,((H-1)*W)*4,(H*W-1)*4].every(i=>px[i+3]>200);if(!opq){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(px[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1>x0&&y1>y0){const p=4,cx=Math.max(0,x0-p),cy=Math.max(0,y0-p),cw=Math.min(W,x1+p+1)-cx,ch=Math.min(H,y1+p+1)-cy;out=document.createElement('canvas');out.width=cw;out.height=ch;out.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,cw,ch)}}}catch(e){}D.logo=out.toDataURL('image/png');try{LGMETA(D.logo,()=>{save&&save();cb&&cb()})}catch(e){cb&&cb()}};im.src=r.result};r.readAsDataURL(f)};
+{const _ls=LGSET;LGSET=function(){_ls();const h=document.documentElement,m=D&&D.logo&&D.lgm;if(m){h.style.setProperty('--lgar',m.ar);h.dataset.lgsq=(m.ar>.8&&m.ar<1.25)?'1':'0'}else{h.style.removeProperty('--lgar');delete h.dataset.lgsq}};try{LGSET()}catch(e){}}
+
+// força da campanha (0 a 100): estrutura da oferta, não previsão de venda
+const PROC=[[/limpeza|hidrata|peeling|facial/i,90,'limpeza de pele'],[/laser|depila|virilha|axila|bu[çc]o|perna|barba/i,90,'depilação a laser'],[/botox|toxina|preench|harmoniz|lábio|labio/i,85,'botox'],[/bronze/i,82,'bronzeamento'],[/drenag|massag|modelad|relax/i,75,'drenagem'],[/c[íi]lio|sobrancel|henna|lifting|design/i,74,'cílios e sobrancelha'],[/crio|lipo|enzima|gordura|celulite|flacidez/i,70,'corporal'],[/micropig/i,66,'micropigmentação'],[/bioest|col[áa]geno|microagul|radiofreq|ultrafor|lavieen|laser co2/i,66,'tecnologia'],[/capilar|queda|detox|crescimento/i,56,'capilar'],[/tatuag/i,55,'remoção']];
+const DEM=s=>{for(const[r,v]of PROC)if(r.test(s))return v;return 60};
+const mny=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function FORCA(){const S=(D.servs||[]).filter(x=>x&&x.s),n=S.length,R=[];const num=v=>+String(v||'').replace(/\./g,'').replace(',','.')||0;
+ R.push(['Ofertas',n>=5?15:n===4?13:n===3?9:n*2,15,n<4?'Uma 4ª oferta dá mais assunto pro grupo e mais chance de fechar.':'']);
+ const dm=n?S.reduce((a,x,i)=>a+DEM(x.s)*(i?1:2),0)/(n+1):0,top=n?DEM(S[0].s):0;R.push(['Procura no verão',Math.round(dm/100*25),25,top&&top<75?`"${S[0].s}" é o destaque. Um procedimento com mais procura no verão, como limpeza de pele ou laser, puxa mais gente.`:dm&&dm<72?'Troque uma oferta por um procedimento com mais procura.':'']);
+ let dsc=14,dTip='';if(!D.sp){const ds=S.map(x=>{const de=num(x.de),po=num(x.por);return de>po&&po>0?1-po/de:0});const sc=ds.map(d=>d<.1?3:d<.2?11:d<=.45?20:d<=.6?14:6);dsc=n?Math.round(sc.reduce((a,b)=>a+b,0)/n):0;const lo=S.find((x,i)=>ds[i]<.15),hi=S.find((x,i)=>ds[i]>.6);dTip=lo?`O desconto de "${lo.s}" está pequeno. Entre 20% e 45% chama mais atenção.`:hi?`O desconto de "${hi.s}" passou de 60%. Pode parecer preço inflado.`:''}R.push(['Desconto',dsc,20,dTip]);
+ const pr=S.map(x=>num(x.por)).filter(v=>v>0),mn=pr.length?Math.min(...pr):0,mx=pr.length?Math.max(...pr):0;R.push(['Oferta de entrada',D.sp?8:!mn?0:mn<=150?12:mn<=250?9:mn<=400?6:3,12,!D.sp&&mn>250?`A oferta mais barata sai por ${mny(mn)}. Uma opção até R$ 150 traz quem nunca fechou.`:'']);
+ const cats=new Set(S.map(x=>{for(const[r,,c]of PROC)if(r.test(x.s))return c;return x.s})).size;const vS=(cats>=2?5:0)+(D.sp?5:mn&&mx/mn>=2.2?5:mn&&mx/mn>=1.5?3:0);R.push(['Variedade',vS,10,cats<2?'Todas as ofertas são do mesmo tipo. Misturar procedimentos alcança mais clientes da base.':(!D.sp&&mn&&mx/mn<1.5)?'Os preços estão parecidos. Uma oferta de entrada e um pacote maior dão escolha pra cliente.':'']);
+ const pS=D.pres===-1?0:6;R.push(['Presente pras 10 primeiras',pS,6,pS?'':'Presente pras 10 primeiras cria pressa no grupo.']);
+ const mS=(D.logo?8:0)+(D.nome&&D.nome!==DEF.nome?4:0);R.push(['A sua marca',mS,12,!D.logo?'Suba a sua logo. Ela entra em todas as artes.':'']);
+ const tot=Math.max(0,Math.min(100,R.reduce((a,r)=>a+r[1],0)));const lv=tot>=85?4:tot>=70?3:tot>=50?2:1,lb=['','Fraca','Boa','Forte','Muito forte'][lv];
+ const tips=R.filter(r=>r[3]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]));return{tot,lb,lv,R,tips}}
+function forcaHTML(dark){const f=FORCA();return `<div class="qfh"><b>Força da sua Black</b><span class="qfn">${f.tot}</span><i>/100</i><em class="qfl v${f.lv}">${f.lb}</em></div><div class="qfb"><span style="width:${f.tot}%"></span></div>${f.tips[0]?`<p class="qft">${esc(f.tips[0][3])}</p>`:'<p class="qft">Campanha bem montada. Agora é com o grupo.</p>'}<div class="qfd">${f.R.map(r=>`<div><span>${r[0]}</span><b>${r[1]}/${r[2]}</b></div>`).join('')}<p>Nota da estrutura da oferta: procura do procedimento no verão, desconto, oferta de entrada, variedade, presente e marca. Não é previsão de venda.</p></div>`}
+const QF=document.createElement('div');QF.id='qForce';QF.className='qf';QF.addEventListener('click',()=>QF.classList.toggle('open'));
+function qfUpd(){try{const on=qz.querySelector('.qstep.on'),s=on?+on.dataset.s:0;if(!QF.isConnected){const b=$('qBar');(b&&b.parentElement?b.parentElement:qz).insertAdjacentElement('afterend',QF)}QF.style.display=(s>=2&&s<=4)?'':'none';if(s>=2&&s<=4){const o=QF.classList.contains('open');QF.innerHTML=forcaHTML(0);QF.classList.toggle('open',o)}}catch(e){}}
+let qfT=0;const qfQ=()=>{cancelAnimationFrame(qfT);qfT=requestAnimationFrame(qfUpd)};['input','change','click'].forEach(ev=>qz.addEventListener(ev,()=>setTimeout(qfQ,30),{passive:true}));new MutationObserver(qfQ).observe(qz,{subtree:true,attributes:true,attributeFilter:['class']});
+// força também na tela "A sua Black está pronta", com atalho pra ajustar
+{const _sg=showGate;showGate=function(){_sg.apply(this,arguments);try{let c=$('gForce');if(!c){c=document.createElement('div');c.id='gForce';c.className='qf dk';const sub=$('gSub');(sub||$('gH')).insertAdjacentElement('afterend',c)}c.innerHTML=forcaHTML(1)+'<button type="button" class="qfa">Ajustar as ofertas</button>';c.onclick=e=>{if(e.target.closest('.qfa')){$('gate').classList.add('off');qz.classList.remove('off');document.body.style.overflow='hidden';qShow(2);return}c.classList.toggle('open')}}catch(e){}}}
+// carrossel da prévia: para de andar sozinho assim que ela toca ou rola a tela (evita a travada)
+['touchstart','wheel','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#gate'))clearInterval(window.__gcT)},{passive:true,capture:true}));
+
 window.__bv={__t:{PB,PKB,PTH,PKIT,PSTK,LGSET,ROLW,PROMO_ON},showGate,finish,unlock,closeBuy,$,art:(k,n)=>art(k,n),D:()=>D,rot:()=>roteiro(),items:()=>appItems()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){['ovBuy','ovArt','ovPanel'].forEach(id=>{$(id).classList.remove('on')});document.body.classList.remove('buying')}});
 /* vídeo de abertura (VSL) */
 (function(){if(!VSL.src||PAID||new URLSearchParams(location.search).has('app'))return;let seen=false;try{seen=sessionStorage.getItem('bvVsl')==='1'}catch(e){}if(seen)return;const ov=$('vslOv'),v=$('vslV'),go=$('vslGo'),bar=$('vslBar'),snd=$('vslSnd');if(!ov)return;ov.hidden=false;document.body.style.overflow='hidden';v.src=VSL.src;if(VSL.poster)v.poster=VSL.poster;const p=v.play();if(p&&p.catch)p.catch(()=>{});
@@ -5384,7 +5441,7 @@ window.__px=function(){document.querySelectorAll('[data-pth]').forEach(e=>e.text
 ;(function(){const sec=document.querySelector('.appsec');if(!sec||!window.IntersectionObserver)return;const f=()=>{if(innerWidth>760){document.body.classList.remove('inapp','appvis');return}const r=sec.getBoundingClientRect();document.body.classList.toggle('inapp',scrollY>90&&r.top<70&&r.bottom>300);document.body.classList.toggle('appvis',r.top<innerHeight*.6&&r.bottom>140);{const sb=document.getElementById('sBuy'),pl=document.getElementById('planos'),en=document.querySelector('section.end');if(sb){const pr=pl?pl.getBoundingClientRect():{top:9e9,bottom:9e9},er=en?en.getBoundingClientRect():{top:9e9};const show=!document.body.classList.contains('standalone')&&!document.body.classList.contains('is-paid')&&r.bottom<=140&&!(pr.top<innerHeight&&pr.bottom>0)&&er.top>innerHeight&&document.getElementById('gate').classList.contains('off')&&qz.classList.contains('off');sb.hidden=!show}}};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()
 })();
 ;/* PRÉVIA (remover no lançamento): botões pra simular compra e recomeçar */
-(function(){const PREVIEW=true;if(!PREVIEW)return;const d=document.createElement('div');d.className='pvdev';d.innerHTML='<button type="button" aria-label="Menu de prévia">P</button><a href="?app=1&acesso=bv-kit-2026">Simular compra</a><a href="?zerar=1">Recomeçar</a>';d.querySelector('button').onclick=()=>d.classList.toggle('open');document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(d));if(document.readyState!=='loading')document.body.appendChild(d)})();
+(function(){const PREVIEW=(()=>{try{if(/[?&]dev=1/.test(location.search))localStorage.bvdev='1';return localStorage.bvdev==='1'}catch(e){return false}})();if(!PREVIEW)return;const d=document.createElement('div');d.className='pvdev';d.innerHTML='<button type="button" aria-label="Menu de prévia">P</button><a href="?app=1&acesso=bv-kit-2026">Simular compra</a><a href="?zerar=1">Recomeçar</a>';d.querySelector('button').onclick=()=>d.classList.toggle('open');document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(d));if(document.readyState!=='loading')document.body.appendChild(d)})();
 </script>
 
 </body>
