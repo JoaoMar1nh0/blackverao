@@ -4083,6 +4083,14 @@ html[data-lgsq="1"] .art .a3lg.img img,html[data-lgsq="1"] .art .a2lg:has(img) i
 html[data-lgsq="1"] .art .q-lg.q-lgi{height:17cqw!important;max-width:none!important}
 html[data-lgsq="1"] .art .a3lg.img img{height:15cqw!important}
 .qf .qfh b{white-space:nowrap}
+.qskip2{background:none;border:0;color:#555;font:600 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:8px 4px;margin-left:auto;margin-right:8px}
+.bfx.bft{background:#0b0b0b;color:#fff}.bfx.bft .bfc b{color:#c8f24a}
+.whynow{margin:14px 0 6px;padding:14px 16px;border-radius:14px;background:#fff8d6;border:1px solid #f1df8a;color:#2b2300;font-size:15px;line-height:1.45}
+.grec{max-width:420px;margin:10px auto 0;padding:12px 14px;border-radius:12px;background:#fff8d6;color:#2b2300;font-size:14px;line-height:1.4;text-align:left}
+.bfx.bft{display:flex!important;flex-direction:column;gap:4px;padding:10px 12px!important;border-radius:12px!important;background:#0b0b0b!important}
+.bfx.bft,.bfx.bft span{color:#fff!important;font-size:13px!important;line-height:1.35}
+.bfx.bft .bfc b{color:#c8f24a!important;font-size:18px!important}.bfx.bft .bfc i{color:rgba(255,255,255,.6)!important;font-style:normal;margin:0 4px 0 1px}
+#gate .grec,#gate .grec b{color:#2b2300!important;opacity:1!important}
 
 </style>
 </head>
@@ -5422,6 +5430,26 @@ let qfT=0;const qfQ=()=>{cancelAnimationFrame(qfT);qfT=requestAnimationFrame(qfU
 {const _sg=showGate;showGate=function(){_sg.apply(this,arguments);try{let c=$('gForce');if(!c){c=document.createElement('div');c.id='gForce';c.className='qf dk';const sub=$('gSub');(sub||$('gH')).insertAdjacentElement('afterend',c)}c.innerHTML=forcaHTML(1)+'<button type="button" class="qfa">Ajustar as ofertas</button>';c.onclick=e=>{if(e.target.closest('.qfa')){$('gate').classList.add('off');qz.classList.remove('off');document.body.style.overflow='hidden';qShow(2);return}c.classList.toggle('open')}}catch(e){}}}
 // carrossel da prévia: para de andar sozinho assim que ela toca ou rola a tela (evita a travada)
 ['touchstart','wheel','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#gate'))clearInterval(window.__gcT)},{passive:true,capture:true}));
+/* ===== v3: timing de dezembro, atalho pra ver a Black, base pequena ===== */
+// 1) Atalho: a partir do passo 4 dá pra pular e ver a Black já pronta
+[3,4].forEach(s=>{const st=qz.querySelector(`.qstep[data-s="${s}"] .qnav`);if(!st)return;const b=document.createElement('button');b.type='button';b.className='qskip2';b.textContent='Pular e ver a minha Black';b.addEventListener('click',()=>{if(s===3&&!baseSet){D.base=4;baseSet=true}try{build()}catch(e){}});st.insertBefore(b,st.lastElementChild)});
+// 2) Calendário real: última turma que termina antes do Natal e quando ela fecha
+const XMAS=(()=>{const L=WEEKS.filter(w=>{const e=new Date(w[1]);e.setDate(e.getDate()+6);return e.getMonth()===11&&e.getDate()<24});if(!L.length)return null;const w=L[L.length-1],c=new Date(w[1]);let n=0;while(n<3){c.setDate(c.getDate()-1);const d=c.getDay();if(d&&d<6)n++}c.setDate(c.getDate()-1);c.setHours(23,59,59,0);return{label:w[0],close:c}})();
+function turmaTick(){const els=document.querySelectorAll('[data-tm]');if(!XMAS||!els.length)return;const pad=x=>String(x).padStart(2,'0');let s=Math.max(0,Math.floor((XMAS.close-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);els.forEach(e=>e.innerHTML=`${d?`<b>${d}</b><i>d</i>`:''}<b>${pad(h)}</b><i>h</i><b>${pad(m)}</b><i>m</i>`)}
+if(!PROMO_ON()){
+ const open=XMAS&&Date.now()<XMAS.close.getTime();
+ document.querySelectorAll('.plan .cash').forEach(c=>{const x=document.createElement('div');x.className='bfx bft';x.innerHTML=open?`<span>Última turma antes do Natal (${XMAS.label}) fecha em</span><span class="bfc" data-tm></span>`:'<span>Turmas de janeiro abertas. Pega o verão e as férias.</span>';c.before(x)});
+ document.querySelectorAll('small').forEach(s=>{if(/Mês Black/.test(s.textContent))s.textContent=open?'Última turma antes do Natal: '+XMAS.label:'Turmas de janeiro'});
+ if(open){turmaTick();setInterval(turmaTick,30000)}
+}
+// 3) Por que agora: o 13º cai em dezembro
+{const h=document.querySelector('#planos .head');if(h){const w=document.createElement('div');w.className='whynow';w.innerHTML='<b>Por que dezembro?</b> A sua cliente recebe o 13º (a 2ª parcela cai até 20/12), quer estar bonita nas festas e já pensa no verão. É o mês em que ela mais quer se cuidar.';h.after(w)}}
+// 4) Base pequena: a prévia já indica o Kit
+{const _sg2=showGate;showGate=function(){_sg2.apply(this,arguments);try{let r=$('gRec');if(!r){r=document.createElement('p');r.id='gRec';r.className='grec';const f=$('gForce');(f||$('gSub')).insertAdjacentElement('afterend',r)}if(D.base===0){r.innerHTML='Com menos de 200 clientes, <b>o Kit costuma fazer mais sentido</b>: você posta no seu ritmo e paga menos.';r.hidden=false}else r.hidden=true}catch(e){}}}
+// 5) Preços já vêm sugeridos (ela só ajusta). Menos atrito até ver a Black pronta.
+function fillSug(){let ch=false;(D.servs||[]).forEach(x=>{if(D.sp)return;const cat=(SERVS[x.k]||[]).find(y=>y[0]===x.s);if(!(parseInt(x.por)>0)){x.por=String(cat?cat[2]:(x.sug||''));ch=true}if(!(parseInt(x.de)>0)&&parseInt(x.por)>0){x.de=String(cat?cat[1]:Math.round(x.por*1.45/10)*10);ch=true}});return ch}
+new MutationObserver(()=>{const on=qz.querySelector('.qstep[data-s="2"].on');if(on&&!on.dataset.sug){on.dataset.sug='1';if(fillSug()){try{servCards();syncServ&&0}catch(e){}}}else if(!on){const s2=qz.querySelector('.qstep[data-s="2"]');if(s2)delete s2.dataset.sug}}).observe(qz,{subtree:true,attributes:true,attributeFilter:['class']});
+qz.addEventListener('click',e=>{if(e.target.closest('#qServ'))setTimeout(()=>{if(fillSug()){try{servCards()}catch(e){}}},60)},{passive:true});
 
 window.__bv={__t:{PB,PKB,PTH,PKIT,PSTK,LGSET,ROLW,PROMO_ON},showGate,finish,unlock,closeBuy,$,art:(k,n)=>art(k,n),D:()=>D,rot:()=>roteiro(),items:()=>appItems()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){['ovBuy','ovArt','ovPanel'].forEach(id=>{$(id).classList.remove('on')});document.body.classList.remove('buying')}});
 /* vídeo de abertura (VSL) */
