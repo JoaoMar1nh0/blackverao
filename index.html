@@ -4208,6 +4208,34 @@ body.lpmode .lplock{display:block}
 body.lpmode #planos .plans2,body.lpmode #planos .bfx,body.lpmode .hcta>span,body.lpmode .abuy,body.lpmode #sBuy span b + small{display:none!important}
 .gpick .gpc .gmode:not(.pkblk) .gpradio{color:#f2f2f2!important}
 
+#bvIntro{background:#f6f2e9!important}
+#bvIntro.flip{background:transparent!important;transition:background .45s ease}
+#bvIntro.flip canvas{opacity:0;transition:opacity .45s ease}
+#bvIntro.out{opacity:0!important;visibility:hidden;transition:opacity .35s ease,visibility .35s!important}
+#bvIntro .bvi-w{display:none}
+#bvIntro .bvi-tag{position:absolute;left:50%;top:0;will-change:transform,opacity;transform-origin:50% 50%;z-index:2;opacity:0}
+#bvIntro .bvi-tag .logo2{box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.25)}
+#bvIntro .bvi-tag.wet .logo2{filter:saturate(1.05) brightness(1.02)}
+#bvIntro .bvi-tag .logo2.xl{transform-origin:50% 50%}
+#bvIntro .bvi-tag .logo2{position:relative;display:inline-flex;background:#0a0a0a!important;padding:18px 26px 18px 46px!important;border-radius:12px!important;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)!important;box-shadow:none!important;transition:background .5s ease,padding .5s ease}
+#bvIntro .bvi-tag .logo2::before{content:"";position:absolute;left:24px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#f6f2e9;transition:opacity .3s}
+#bvIntro .bvi-tag{filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
+#bvIntro .bvi-tag .wm b{color:#fff!important;transition:color .5s ease}
+#bvIntro .bvi-tag .wm small{color:rgba(255,255,255,.6)!important;transition:color .5s ease}
+#bvIntro .bvi-tag .logo2.xl .wm b,#bvIntro .bvi-tag .logo2.xl .wm i{font-size:clamp(34px,9.5vw,52px)!important}
+#bvIntro.flip .bvi-tag{filter:none}
+#bvIntro.flip .bvi-tag .logo2{background:transparent!important}
+#bvIntro.flip .bvi-tag .logo2::before{opacity:0}
+#bvIntro.flip .bvi-tag .wm b{color:#0b0d0c!important}
+#bvIntro.flip .bvi-tag .wm small{color:#8a8376!important}
+#bvIntro .bvi-tag .logo2 .wm b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#bvIntro.flip .bvi-tag .logo2 .wm b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#bvIntro.flip .bvi-tag .logo2 .wm small{color:rgba(255,255,255,.55)!important}
+#bvIntro.flip .bvi-tag .logo2{background:#fff!important}
+#bvIntro.flip .bvi-tag .logo2::before{opacity:1;background:#000}
+#bvIntro.flip .bvi-tag .logo2 .wm b{color:#000!important;-webkit-text-fill-color:#000!important}
+#bvIntro.flip .bvi-tag .logo2 .wm small{color:#777!important}
+
 </style>
 </head>
 <body>
@@ -5627,33 +5655,49 @@ if(q.has('app')||q.has('acesso')||q.has('nointro'))return unpre();
 if(!q.has('intro')){try{const t=+localStorage.getItem('bvIntroT')||0;if(Date.now()-t<864e5)return unpre();localStorage.setItem('bvIntroT',String(Date.now()))}catch(e){}}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return unpre();
 const o=document.createElement('div');o.id='bvIntro';o.setAttribute('aria-hidden','true');
-o.innerHTML='<canvas></canvas><div class="bvi-w"><span class="bvi-b">Black</span><span class="bvi-v">Verão</span><span class="bvi-s">da sua clínica</span></div>';
+o.innerHTML='<canvas></canvas><div class="bvi-tag"><span class="logo2 xl"><span class="wm"><b>BLACK</b><i>VERÃO</i><small>da base</small></span></span></div>';
 document.body.appendChild(o);H.style.overflow='hidden';
-const cv=o.querySelector('canvas'),cx=cv.getContext('2d');let W=0,Hh=0,DPR;
-const rs=()=>{if(innerWidth===W&&Hh)return;DPR=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*DPR;cv.height=Hh*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};rs();addEventListener('resize',rs);
-const T0=performance.now(),END=1650;let done=false;
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),eo=t=>1-Math.pow(1-t,4),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const fr=(x,t,a)=>Math.sin(x*.011+t*2.2)*a+Math.sin(x*.026-t*1.5+1.3)*a*.45+Math.sin(x*.0055+t*.9)*a*.7;
-function draw(now){if(done)return;const ms=now-T0,t=ms/1000;const H2=Hh;
- let lvl;if(ms<550)lvl=1.06-(1.06-.56)*eo(ms/550);else if(ms<800)lvl=.56+.06*eio((ms-550)/250);else lvl=.62;
- const p3=eio(cl((ms-1100)/550,0,1));const fy=H2*lvl;const ty=H2*1.08-(H2*1.3)*p3;const amp=Math.min(20,W*.045);
- cx.clearRect(0,0,W,H2);
- const path=(off,dy)=>{cx.beginPath();for(let x=0;x<=W+10;x+=10){const y=fy+dy+fr(x+off,t,amp);x?cx.lineTo(x,y):cx.moveTo(x,y)}};
- // areia molhada
- path(0,-26);cx.lineTo(W+10,H2+10);cx.lineTo(0,H2+10);cx.closePath();cx.fillStyle='#ece3d2';cx.fill();
- // água
- path(0,0);cx.lineTo(W+10,H2+10);cx.lineTo(0,H2+10);cx.closePath();
- {const g=cx.createLinearGradient(0,fy,0,H2);g.addColorStop(0,'rgba(159,227,209,.92)');g.addColorStop(.35,'rgba(43,181,163,.92)');g.addColorStop(1,'rgba(13,110,116,.95)');cx.fillStyle=g}cx.fill();
- // reflexos
- for(let i=1;i<22;i++){const k=i/21;path(i*29,Math.pow(k,1.3)*H2*.6);cx.strokeStyle=`rgba(255,255,255,${(.35-.27*k)})`;cx.lineWidth=.75;cx.stroke()}
+const cv=o.querySelector('canvas'),cx=cv.getContext('2d'),tg=o.querySelector('.bvi-tag');let W=0,Hh=0,DPR=1;
+const rs=()=>{if(innerWidth===W&&Hh)return;DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*DPR;cv.height=Hh*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};rs();addEventListener('resize',rs);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),eoq=t=>1-Math.pow(1-t,4),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eos=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
+const fr=(x,t,a,ph)=>Math.sin(x*.0105+t*1.9+ph)*a+Math.sin(x*.023-t*1.3+1.1+ph)*a*.42+Math.sin(x*.0052+t*.8+ph*.5)*a*.75;
+function curve(yf){cx.beginPath();const st=22;let px=-st,py=yf(-st);cx.moveTo(px,py);for(let x=0;x<=W+st;x+=st){const y=yf(x),mx=(px+x)/2,my=(py+y)/2;cx.quadraticCurveTo(px,py,mx,my);px=x;py=y}cx.lineTo(px,py)}
+const T0=performance.now();let done=false,flip=null;
+const tagH=()=>tg.offsetHeight||120;
+function draw(now){if(done)return;const ms=now-T0,t=ms/1000,h=Hh;
+ let lvl;if(ms<750)lvl=1.08-(1.08-.5)*eoq(ms/750);else if(ms<1050)lvl=.5+.13*eio((ms-750)/300);else lvl=.63+.01*Math.sin((ms-1050)/260);
+ const p3=eio(cl((ms-1250)/560,0,1));const ty=h*1.12-h*1.4*p3;const amp=Math.min(18,W*.042);
+ const fy=x=>h*lvl+fr(x,t,amp,0);
+ cx.clearRect(0,0,W,h);
+ // areia molhada (rastro da maré mais alta)
+ const crest=Math.min(lvl,.5+(ms<750?(1.08-.5)*(1-eoq(ms/750)):0));
+ curve(x=>h*Math.max(.5,Math.min(lvl,1))-30+fr(x,t*.6,amp*.8,2));cx.lineTo(W+30,h+20);cx.lineTo(-30,h+20);cx.closePath();cx.fillStyle='#ebe4d4';cx.fill();
+ if(ms>760){const a=cl(1-(ms-760)/900,0,1)*.6;curve(x=>h*.5+fr(x,.75*1.9/1.9,amp,0)+2);cx.strokeStyle=`rgba(255,255,255,${a})`;cx.lineWidth=1.5;cx.stroke()}
+ // camadas de água (fundo pra frente)
+ const L=[[0.16,'#0b4a2c',.9,3],[0.07,'#139a52',.85,1.7],[0,'#25d366',.0,0]];
+ curve(x=>fy(x));cx.lineTo(W+30,h+20);cx.lineTo(-30,h+20);cx.closePath();
+ {const g=cx.createLinearGradient(0,h*lvl-20,0,h);g.addColorStop(0,'rgba(200,242,74,.55)');g.addColorStop(.12,'rgba(37,211,102,.78)');g.addColorStop(.55,'rgba(19,154,82,.92)');g.addColorStop(1,'#0b4a2c');cx.fillStyle=g;cx.fill()}
+ for(let i=1;i<14;i++){const k=i/13;curve(x=>fy(x+i*31)+Math.pow(k,1.25)*h*.5);cx.strokeStyle=`rgba(255,255,255,${.28-.22*k})`;cx.lineWidth=.8;cx.stroke()}
  // espuma
- path(0,0);cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.stroke();
- path(7,5);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=6;cx.stroke();
- if(p3>0){cx.beginPath();for(let x=0;x<=W+10;x+=10){const y=ty+fr(x+90,t*1.3,amp*1.2);x?cx.lineTo(x,y):cx.moveTo(x,y)}const e=new Path2D();cx.lineTo(W+10,H2+10);cx.lineTo(0,H2+10);cx.closePath();cx.fillStyle='#0a0a0a';cx.fill();cx.beginPath();for(let x=0;x<=W+10;x+=10){const y=ty+fr(x+90,t*1.3,amp*1.2);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle='rgba(200,242,74,.9)';cx.lineWidth=2;cx.stroke()}
- if(ms>250)o.classList.add('txt');if(ms>1250)o.classList.add('txo');
- if(ms<END)requestAnimationFrame(draw);else fin()}
-function fin(){if(done)return;done=true;unpre();H.style.overflow='';o.classList.add('out');setTimeout(()=>{o.remove();removeEventListener('resize',rs)},260)}
-o.addEventListener('click',fin);requestAnimationFrame(draw);setTimeout(fin,2400);
+ curve(x=>fy(x)+4);cx.strokeStyle='rgba(255,255,255,.45)';cx.lineWidth=7;cx.stroke();
+ curve(x=>fy(x));cx.strokeStyle='#fff';cx.lineWidth=2.2;cx.stroke();
+ // maré preta com borda na cor da marca
+ if(p3>0){const tf=x=>ty+fr(x+120,t*1.25,amp*1.15,1.7);curve(tf);cx.lineTo(W+30,h+20);cx.lineTo(-30,h+20);cx.closePath();cx.fillStyle='#000';cx.fill();
+  curve(tf);const gg=cx.createLinearGradient(0,0,W,0);gg.addColorStop(0,'#25d366');gg.addColorStop(.55,'#c8f24a');gg.addColorStop(1,'#ffcf3a');cx.strokeStyle=gg;cx.lineWidth=2.4;cx.stroke()}
+ // etiqueta carregada pela onda e deixada na areia
+ const rest=h*.5-tagH()*.95;const carry=h*lvl-tagH()*.55;const y=ms<750?Math.max(carry,rest):rest;
+ const rot=ms<750?-9+5*eoq(ms/750)+Math.sin(t*7)*1.2:-4+2*eos(cl((ms-750)/500,0,1));
+ const sc=ms<750?.94+.06*eoq(ms/750):1;
+ if(!flip){tg.style.transform=`translate(-50%,${y}px) rotate(${rot}deg) scale(${sc})`;tg.style.opacity=String(cl(ms/180,0,1))}
+ tg.classList.toggle('wet',ms<900);
+ if(p3>=1&&!flip)startFlip();
+ if(!flip||ms<flip.end)requestAnimationFrame(draw);else fin()}
+function startFlip(){const nv=document.querySelector('nav .logo2');const a=tg.querySelector('.logo2').getBoundingClientRect();const now=performance.now();flip={end:now-T0+520};
+ unpre();o.classList.add('flip');
+ if(nv){const b=nv.getBoundingClientRect();if(b.width){const s=b.width/a.width;const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const cur=tg.style.transform;tg.style.transition='transform .52s cubic-bezier(.65,0,.25,1)';requestAnimationFrame(()=>{tg.style.transform=`translate(calc(-50% + ${dx}px),${parseFloat(cur.split(',')[1])+dy}px) rotate(0deg) scale(${s})`});return}}
+ tg.style.transition='opacity .4s';tg.style.opacity='0'}
+function fin(){if(done)return;done=true;unpre();H.style.overflow='';o.classList.add('out');setTimeout(()=>{o.remove();removeEventListener('resize',rs)},420)}
+o.addEventListener('click',()=>{if(!done){done=true;unpre();H.style.overflow='';o.remove()}});requestAnimationFrame(draw);setTimeout(fin,3200);
 }catch(e){try{document.documentElement.classList.remove('bvi-pre');document.getElementById('bvIntro').remove();document.documentElement.style.overflow=''}catch(_){}}})();
 ;try{Object.assign(SPH,{'Barba (masculino)':['g-barba','g-costas-masc'],'Costas ou peito (masculino)':['g-costas-masc','g-barba'],'Sessão avulsa de laser':['laser-1','g-laser-perna'],'Remoção de tatuagem a laser':['g-tatuagem','proc-laser'],'Axilas 10 sessões':['laser-1','laser-2'],
 'Limpeza de pele masculina':['g-limpeza-masc','estetica-1'],
